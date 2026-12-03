@@ -16,7 +16,6 @@
     <!-- Barra de navegación -->
     <nav class="navbar">
         <div class="nav-brand">
-            <img src="assets/img/logo.png" alt="Logo Terra Vida">
             <span>Terra Vida</span>
         </div>
 
@@ -63,6 +62,9 @@
                     <source src="assets/img/Proyecto San José Alfareria.webm" type="video/webm" />
                     Tu navegador no soporta la etiqueta de video.
                 </video>
+                <div class="video-brand" aria-label="Terra Vida">
+                    <img src="assets/img/logo.png" alt="Logo Terra Vida">
+                </div>
                 <div id="portadaVideoFallback" class="video-portada-fallback" aria-hidden="true">
                     <img src="assets/img/logo.png" alt="Terra Vida" class="fallback-logo">
                     <span class="fallback-tag">Taller de Alfarería • Sogamoso</span>
@@ -83,76 +85,6 @@
         <span class="franja-verde"></span>
         <span class="franja-cielo"></span>
     </div>
-
-    <!-- Sección Carrusel de Fotografías -->
-    <section id="galeria-fotografica" class="seccion-carrusel">
-        <div class="section-header">
-            <span class="subtitulo-seccion">Miradas del Oficio</span>
-            <h2>Galería del Taller</h2>
-            <p class="descripcion-catalogo">Recorre el proceso en el barro, los detalles de nuestras piezas y la inspiración de Sogamoso.</p>
-        </div>
-
-        <div class="carrusel-contenedor" id="carruselFotografias">
-            <button id="btnSlidePrev" class="carrusel-btn prev" type="button" aria-label="Fotografía anterior">&#10094;</button>
-
-            <div class="carrusel-ventana">
-                <div class="carrusel-pista" id="carruselPista">
-                    <!-- Cambia estas rutas e imágenes según las fotos que tengas en assets/img/ -->
-                    <figure class="carrusel-slide">
-                        <img src="assets/img/WhatsApp Image 2026-11-10 at 3.57.51 PM.jpeg" alt="Moldeado artesanal en arcilla">
-                        <figcaption class="carrusel-caption">
-                            <span class="etiqueta-cielo">Proceso Artesanal</span>
-                            <p>Moldeado a mano con arcilla natural de la región.</p>
-                        </figcaption>
-                    </figure>
-
-                    <figure class="carrusel-slide">
-                        <img src="assets/img/WhatsApp Image 2026-11-10 at 3.56.31 PM.jpeg" alt="Artista mostrando una pieza de barro">
-                        <figcaption class="carrusel-caption">
-                            <span class="etiqueta-verde">Tradición Viva</span>
-                            <p>El equilibrio entre la tierra, el aire y el tiempo del secado.</p>
-                        </figcaption>
-                    </figure>
-
-                    <figure class="carrusel-slide">
-                        <img src="assets/img/WhatsApp Image 2026-10-23 at 1.50.28 PM.jpeg" alt="Acabados y presentación de alfarería">
-                        <figcaption class="carrusel-caption">
-                            <span class="etiqueta-terracota">Esencia Eterna</span>
-                            <p>Cada pieza conserva el sello único de nuestras artesanas.</p>
-                        </figcaption>
-                    </figure>
-                </div>
-            </div>
-
-            <button id="btnSlideNext" class="carrusel-btn next" type="button" aria-label="Fotografía siguiente">&#10095;</button>
-        </div>
-
-        <div class="carrusel-indicadores" id="carruselIndicadores" aria-label="Indicadores de diapositivas"></div>
-    </section>
-
-    <!-- Sección Quiénes Somos (Historia, Misión, Visión) -->
-    <section class="sobre-nosotros" id="sobre-nosotros">
-        <div class="section-header">
-            <span class="subtitulo-seccion">Nuestra Esencia</span>
-            <h2>El Alma del Taller</h2>
-        </div>
-
-        <div class="historia-destacada">
-            <p><strong>Terra Vida</strong> nació en Sogamoso, Boyacá —una tierra de profundas raíces ancestrales alfareras— gracias a la iniciativa de mujeres emprendedoras que vieron en la arcilla una oportunidad para crear, innovar y honrar su territorio. Inspiradas en la riqueza de nuestra naturaleza, transformamos el barro con nuestras propias manos para dar vida a piezas únicas, funcionales y cargadas de identidad. Cada creación guarda el calor del oficio tradicional y la mirada fresca de quienes construyen futuro desde el arte.</p>
-        </div>
-
-        <div class="grid-mision-vision">
-            <div class="card-filosofia borde-terracota">
-                <h3>Misión</h3>
-                <p>Crear piezas de alfarería artesanal únicas y con identidad propia, elaboradas a mano por mujeres emprendedoras en Sogamoso, Boyacá. Transformamos la arcilla inspiradas en la naturaleza para llevar calidez, arte y tradición renovada a cada espacio, impulsando el desarrollo cultural y económico de nuestra región.</p>
-            </div>
-
-            <div class="card-filosofia borde-verde">
-                <h3>Visión</h3>
-                <p>Consolidarnos como un referente de alfarería contemporánea y diseño artesanal en Colombia, reconocidos por la excelencia de nuestras piezas, la innovación en el oficio del barro y el liderazgo femenino que mantiene viva la herencia alfarera boyacense.</p>
-            </div>
-        </div>
-    </section>
 
     <!-- Catálogo de Productos -->
     <section class="productos-destacados" id="productos-destacados">
@@ -230,6 +162,75 @@
                 </div>
             </article>
         </div>
+    </section>
+
+    <!-- Sección Quiénes Somos (Historia, Misión, Visión) -->
+    <section class="sobre-nosotros" id="sobre-nosotros">
+        <div class="section-header">
+            <span class="subtitulo-seccion">Nuestra Esencia</span>
+            <h2>El Alma del Taller</h2>
+        </div>
+
+        <div class="historia-destacada">
+            <p><strong>Terra Vida</strong> nació en Sogamoso, Boyacá —una tierra de profundas raíces ancestrales alfareras— gracias a la iniciativa de mujeres emprendedoras que vieron en la arcilla una oportunidad para crear, innovar y honrar su territorio. Inspiradas en la riqueza de nuestra naturaleza, transformamos el barro con nuestras propias manos para dar vida a piezas únicas, funcionales y cargadas de identidad. Cada creación guarda el calor del oficio tradicional y la mirada fresca de quienes construyen futuro desde el arte.</p>
+        </div>
+
+        <div class="grid-mision-vision">
+            <div class="card-filosofia borde-terracota">
+                <h3>Misión</h3>
+                <p>Crear piezas de alfarería artesanal únicas y con identidad propia, elaboradas a mano por mujeres emprendedoras en Sogamoso, Boyacá. Transformamos la arcilla inspiradas en la naturaleza para llevar calidez, arte y tradición renovada a cada espacio, impulsando el desarrollo cultural y económico de nuestra región.</p>
+            </div>
+
+            <div class="card-filosofia borde-verde">
+                <h3>Visión</h3>
+                <p>Consolidarnos como un referente de alfarería contemporánea y diseño artesanal en Colombia, reconocidos por la excelencia de nuestras piezas, la innovación en el oficio del barro y el liderazgo femenino que mantiene viva la herencia alfarera boyacense.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Carrusel de Fotografías -->
+    <section id="galeria-fotografica" class="seccion-carrusel">
+        <div class="section-header">
+            <span class="subtitulo-seccion">Miradas del Oficio</span>
+            <h2>Galería del Taller</h2>
+            <p class="descripcion-catalogo">Recorre el proceso en el barro, los detalles de nuestras piezas y la inspiración de Sogamoso.</p>
+        </div>
+
+        <div class="carrusel-contenedor" id="carruselFotografias">
+            <button id="btnSlidePrev" class="carrusel-btn prev" type="button" aria-label="Fotografía anterior">&#10094;</button>
+
+            <div class="carrusel-ventana">
+                <div class="carrusel-pista" id="carruselPista">
+                    <figure class="carrusel-slide">
+                        <img src="assets/img/WhatsApp Image 2026-11-10 at 3.57.51 PM.jpeg" alt="Moldeado artesanal en arcilla">
+                        <figcaption class="carrusel-caption">
+                            <span class="etiqueta-cielo">Proceso Artesanal</span>
+                            <p>Moldeado a mano con arcilla natural de la región.</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="carrusel-slide">
+                        <img src="assets/img/WhatsApp Image 2026-11-10 at 3.56.31 PM.jpeg" alt="Artista mostrando una pieza de barro">
+                        <figcaption class="carrusel-caption">
+                            <span class="etiqueta-verde">Tradición Viva</span>
+                            <p>El equilibrio entre la tierra, el aire y el tiempo del secado.</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="carrusel-slide">
+                        <img src="assets/img/WhatsApp Image 2026-10-23 at 1.50.28 PM.jpeg" alt="Acabados y presentación de alfarería">
+                        <figcaption class="carrusel-caption">
+                            <span class="etiqueta-terracota">Esencia Eterna</span>
+                            <p>Cada pieza conserva el sello único de nuestras artesanas.</p>
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+
+            <button id="btnSlideNext" class="carrusel-btn next" type="button" aria-label="Fotografía siguiente">&#10095;</button>
+        </div>
+
+        <div class="carrusel-indicadores" id="carruselIndicadores" aria-label="Indicadores de diapositivas"></div>
     </section>
 
     <!-- Pie de página -->

@@ -177,7 +177,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // 4. Carrito de compras y cierre por WhatsApp
     // IMPORTANTE: Cambia este número por el WhatsApp real de Terra Vida (con código de país 57)
-    const TELEFONO_WHATSAPP = "573000000000";
+    const TELEFONO_WHATSAPP = "573208310737";
 
     let carrito = [];
     const btnAbrirCarrito = document.getElementById("btnAbrirCarrito");
