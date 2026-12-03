@@ -1,4 +1,60 @@
 document.addEventListener("DOMContentLoaded", () => {
+    // Menú móvil
+    const navToggle = document.getElementById("navToggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    if (navToggle && navLinks) {
+        navToggle.addEventListener("click", () => {
+            const abierto = navLinks.classList.toggle("abierto");
+            navToggle.setAttribute("aria-expanded", abierto ? "true" : "false");
+            navToggle.setAttribute("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
+        });
+
+        navLinks.querySelectorAll("a").forEach((link) => {
+            link.addEventListener("click", () => {
+                navLinks.classList.remove("abierto");
+                navToggle.setAttribute("aria-expanded", "false");
+            });
+        });
+    }
+
+    // Aparición progresiva de las secciones
+    const elementosReveal = document.querySelectorAll(
+        ".section-header, .historia-destacada, .card-filosofia, .product, .carrusel-contenedor"
+    );
+    elementosReveal.forEach((elemento) => elemento.classList.add("reveal"));
+
+    if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entradas) => {
+            entradas.forEach((entrada) => {
+                if (entrada.isIntersecting) {
+                    entrada.target.classList.add("visible");
+                    observer.unobserve(entrada.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        elementosReveal.forEach((elemento) => observer.observe(elemento));
+    } else {
+        elementosReveal.forEach((elemento) => elemento.classList.add("visible"));
+    }
+
+    // Actualiza el estado activo del menú al desplazarse
+    const secciones = document.querySelectorAll("header[id], section[id]");
+    if ("IntersectionObserver" in window && navLinks) {
+        const navObserver = new IntersectionObserver((entradas) => {
+            entradas.forEach((entrada) => {
+                if (entrada.isIntersecting) {
+                    navLinks.querySelectorAll("a").forEach((link) => {
+                        link.classList.toggle("activo", link.getAttribute("href") === `#${entrada.target.id}`);
+                    });
+                }
+            });
+        }, { rootMargin: "-35% 0px -55%", threshold: 0 });
+
+        secciones.forEach((seccion) => navObserver.observe(seccion));
+    }
+
     // 1. Controles personalizados del video y portada segura
     const video = document.getElementById("miVideo");
     const btnPlayPause = document.getElementById("btnPlayPause");
@@ -64,6 +120,15 @@ document.addEventListener("DOMContentLoaded", () => {
             btnNext.addEventListener("click", () => irASlide(indiceActual + 1));
         }
 
+        let carruselTimer = setInterval(() => irASlide(indiceActual + 1), 6500);
+        const carruselContenedor = document.getElementById("carruselFotografias");
+        if (carruselContenedor) {
+            carruselContenedor.addEventListener("mouseenter", () => clearInterval(carruselTimer));
+            carruselContenedor.addEventListener("mouseleave", () => {
+                carruselTimer = setInterval(() => irASlide(indiceActual + 1), 6500);
+            });
+        }
+
         // Soporte para deslizar con el dedo en móviles
         let touchStartX = 0;
         pista.addEventListener("touchstart", (e) => {
@@ -127,16 +192,29 @@ document.addEventListener("DOMContentLoaded", () => {
     function abrirCarrito() {
         drawerCarrito.classList.add("abierto");
         overlayCarrito.classList.add("activo");
+        drawerCarrito.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
     }
 
     function cerrarCarrito() {
         drawerCarrito.classList.remove("abierto");
         overlayCarrito.classList.remove("activo");
+        drawerCarrito.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
     }
 
     btnAbrirCarrito.addEventListener("click", abrirCarrito);
     btnCerrarCarrito.addEventListener("click", cerrarCarrito);
     overlayCarrito.addEventListener("click", cerrarCarrito);
+    document.addEventListener("keydown", (evento) => {
+        if (evento.key === "Escape") {
+            cerrarCarrito();
+            if (navLinks) {
+                navLinks.classList.remove("abierto");
+                if (navToggle) navToggle.setAttribute("aria-expanded", "false");
+            }
+        }
+    });
 
     function mostrarToast(mensaje) {
         toast.textContent = mensaje;
@@ -196,6 +274,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const tarjeta = e.target.closest(".product");
             const nombre = tarjeta.dataset.nombre;
             const precio = parseInt(tarjeta.dataset.precio, 10);
+            const textoOriginal = boton.textContent;
 
             const existente = carrito.find((item) => item.nombre === nombre);
             if (existente) {
@@ -206,6 +285,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
             actualizarVistaCarrito();
             mostrarToast(`"${nombre}" agregado al carrito`);
+            boton.textContent = "Agregado ✓";
+            boton.classList.add("agregado");
+            setTimeout(() => {
+                boton.textContent = textoOriginal;
+                boton.classList.remove("agregado");
+            }, 1200);
         });
     });
 
