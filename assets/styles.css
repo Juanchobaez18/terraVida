@@ -208,7 +208,58 @@ h1, h2, h3 {
 }
 
 .hero::before {
-    display: none;
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    left: -175px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 1px solid rgba(201, 81, 45, .2);
+    border-radius: 50%;
+    box-shadow: 0 0 0 24px rgba(201, 81, 45, .05), 0 0 0 48px rgba(201, 81, 45, .025);
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 132px;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.8rem;
+}
+
+.hero-logo-badge {
+    width: 132px;
+    height: 132px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border: 4px solid var(--blanco-hueso);
+    border-radius: 50%;
+    background: var(--arena-cruda);
+    box-shadow: 0 8px 26px rgba(52, 37, 31, .18), 0 0 0 5px rgba(244, 185, 66, .7);
+    transform: rotate(3deg);
+}
+
+.hero-logo-badge img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+.hero-copy .slogan {
+    margin-bottom: .65rem;
+}
+
+.hero-copy .hero-desc {
+    margin-bottom: 0;
 }
 
 .badge-territorio {
@@ -336,29 +387,6 @@ h1, h2, h3 {
     padding: 1.5rem;
     color: #fff;
     background: linear-gradient(140deg, rgba(184, 93, 59, 0.92), rgba(78, 110, 88, 0.9), rgba(127, 163, 181, 0.88));
-}
-
-.video-brand {
-    position: absolute;
-    z-index: 5;
-    top: 12px;
-    right: 12px;
-    width: 54px;
-    height: 54px;
-    border-radius: 50%;
-    padding: 3px;
-    background: rgba(255, 252, 245, 0.94);
-    border: 2px solid var(--amarillo-sol);
-    box-shadow: 0 5px 16px rgba(52, 37, 31, 0.24);
-    pointer-events: none;
-}
-
-.video-brand img {
-    width: 100%;
-    height: 100%;
-    display: block;
-    border-radius: 50%;
-    object-fit: cover;
 }
 
 .fallback-logo {
@@ -1017,12 +1045,21 @@ h1, h2, h3 {
         gap: 2rem;
     }
 
-    .hero::before {
-        display: none;
-    }
-
     .hero-content h1 {
         font-size: clamp(2.75rem, 14vw, 3.5rem);
+    }
+
+    .hero-intro {
+        grid-template-columns: minmax(0, 1fr) 100px;
+        gap: 0.65rem;
+        text-align: left;
+    }
+
+    .hero-logo-badge {
+        width: 96px;
+        height: 96px;
+        border-width: 3px;
+        box-shadow: 0 6px 20px rgba(52, 37, 31, .17), 0 0 0 4px rgba(244, 185, 66, .7);
     }
 
     .slogan {
@@ -1031,6 +1068,8 @@ h1, h2, h3 {
 
     .hero-desc {
         font-size: 0.98rem;
+        margin-left: 0;
+        margin-right: 0;
     }
 
     .hero-desc {
@@ -1197,6 +1236,17 @@ h1, h2, h3 {
         font-size: 0.74rem;
     }
 
+    .hero-intro {
+        grid-template-columns: minmax(0, 1fr) 78px;
+        gap: 0.5rem;
+    }
+
+    .hero-logo-badge {
+        width: 76px;
+        height: 76px;
+        box-shadow: 0 5px 16px rgba(52, 37, 31, .16), 0 0 0 3px rgba(244, 185, 66, .7);
+    }
+
     .hero-botones {
         display: grid;
         grid-template-columns: 1fr;
@@ -1336,6 +1386,16 @@ h1, h2, h3 {
 
     .hero {
         padding-inline: 3%;
+    }
+
+    .hero-intro {
+        grid-template-columns: minmax(0, 1fr) 64px;
+        gap: 0.35rem;
+    }
+
+    .hero-logo-badge {
+        width: 62px;
+        height: 62px;
     }
 
     .carrusel-slide img {
