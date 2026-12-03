@@ -1,103 +1,272 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Terra Vida</title>
+    <title>Terra Vida | Manos que crean esencia eterna</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/styles.css">
 </head>
 
 <body>
-    <header>
-        <img src="assets/img/logo.png" alt="Logo de la empresa">
-        <h1>Bienvenido</h1>
-    </header>
-    <nav>
-        <ul>
-            <li><a href="inicio">Inicio</a></li>
-            <li><a href="sobre-nosotros">Quienes Somos</a></li>
-            <li><a href="productos-destacados">Catalogo</a></li>
+
+    <!-- Barra de navegación -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <img src="assets/img/logo.png" alt="Logo Terra Vida">
+            <span>Terra Vida</span>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#galeria-fotografica">Galería</a></li>
+            <li><a href="#sobre-nosotros">Quiénes Somos</a></li>
+            <li><a href="#productos-destacados">Catálogo</a></li>
         </ul>
-        <search>
-            <input type="text" placeholder="Buscar...">
-            <button>Buscar</button>
-        </search>
+
+        <div class="nav-actions">
+            <div class="search-box">
+                <input type="text" id="inputBuscar" placeholder="Buscar pieza...">
+                <button id="btnBuscar" type="button">Buscar</button>
+            </div>
+            <button id="btnAbrirCarrito" class="btn-carrito" type="button" aria-label="Ver carrito">
+                🛒 <span id="contadorCarrito">0</span>
+            </button>
+        </div>
     </nav>
 
-    <div class="contenedor-video">
-        <video id="miVideo" width="640" controls poster="assets/img/postervideo.jpg">
-            <source src="assets/img/Proyecto San José Alfareria.mp4" type="video/mp4" />
-            <source src="assets/img/Proyecto San José Alfareria.webm" type="video/webm" />
-            Tu navegador no soporta la etiqueta de video.
-        </video>
-
-        <div class="controles">
-            <button id="btnPlayPause">Reproducir / Pausar</button>
-            <button id="btnSilenciar">Silenciar / Activar sonido</button>
+    <!-- Encabezado / Hero principal -->
+    <header id="inicio" class="hero">
+        <div class="hero-content">
+            <span class="badge-territorio">Sogamoso, Boyacá • Hecho a mano</span>
+            <h1>Terra Vida</h1>
+            <p class="slogan">Manos que crean esencia eterna</p>
+            <p class="hero-desc">Transformamos la arcilla inspiradas en la naturaleza para llevar calidez, arte y tradición ancestral a tu hogar.</p>
+            <div class="hero-botones">
+                <a href="#productos-destacados" class="btn-primario">Explorar Catálogo</a>
+                <a href="#galeria-fotografica" class="btn-secundario-cielo">Ver Galería</a>
+            </div>
         </div>
+
+        <!-- Contenedor de Video del Taller con preload y portada de respaldo -->
+        <div class="contenedor-video">
+            <div class="video-marco">
+                <video id="miVideo" preload="metadata" playsinline controls poster="assets/img/postervideo.jpg">
+                    <source src="assets/img/Proyecto San José Alfareria.mp4" type="video/mp4" />
+                    <source src="assets/img/Proyecto San José Alfareria.webm" type="video/webm" />
+                    Tu navegador no soporta la etiqueta de video.
+                </video>
+                <div id="portadaVideoFallback" class="video-portada-fallback" aria-hidden="true">
+                    <img src="assets/img/logo.png" alt="Terra Vida" class="fallback-logo">
+                    <span class="fallback-tag">Taller de Alfarería • Sogamoso</span>
+                    <strong>Manos que crean esencia eterna</strong>
+                </div>
+            </div>
+
+            <div class="controles">
+                <button id="btnPlayPause" type="button">Reproducir / Pausar</button>
+                <button id="btnSilenciar" type="button">Silenciar / Activar sonido</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Franja de color con la identidad del logo -->
+    <div class="franja-identidad" aria-hidden="true">
+        <span class="franja-terracota"></span>
+        <span class="franja-verde"></span>
+        <span class="franja-cielo"></span>
     </div>
 
-
-    <section class="sobre-nosotros" id="sobre-nosotros">
-       <div>
-        <h2>El Alma Del Taller</h2>
-        <p>Terra Vida nació en Sogamoso, Boyacá —una tierra de profundas raíces ancestrales alfareras— gracias a la iniciativa de mujeres emprendedoras que vieron en la arcilla una oportunidad para crear, innovar y honrar su territorio. Inspiradas en la riqueza de nuestra naturaleza, transformamos el barro con nuestras propias manos para dar vida a piezas únicas, funcionales y cargadas de identidad. Cada creación guarda el calor del oficio tradicional y la mirada fresca de quienes construyen futuro desde el arte.</p>
-    
-       </div>
-
-       <div>
-        <h2>Mision</h2>
-        <p>Crear piezas de alfarería artesanal únicas y con identidad propia, elaboradas a mano por mujeres emprendedoras en Sogamoso, Boyacá. Transformamos la arcilla inspiradas en la naturaleza para llevar calidez, arte y tradición renovada a cada espacio, impulsando el desarrollo cultural y económico de nuestra región.</p>
-       </div>
-
-       <div>
-        <h2>Vision</h2>
-        <p>Consolidarnos como un referente de alfarería contemporánea y diseño artesanal en Colombia, reconocidos por la excelencia de nuestras piezas, la innovación en el oficio del barro y el liderazgo femenino que mantiene viva la herencia alfarera boyacense.</p>
-       </div>
-        </section>
-
-    <section class="productos-destacados" id="productos-destacados">
-        <h2>Productos Destacados</h2>
-        <div class="product">
-            <img src="assets/img/producto1.jpg" alt="Producto 1">
-            <h3>Producto 1</h3>
-            <p>Descripción del producto 1.</p>
-            <button class="btn-agregar">Agregar al Carrito</button>
-        </div>
-        <div class="product">
-            <img src="assets/img/producto2.jpg" alt="Producto 1">
-            <h3>Producto 2</h3>
-            <p>Descripción del producto 2.</p>
-            <button class="btn-agregar">Agregar al Carrito</button>
+    <!-- Sección Carrusel de Fotografías -->
+    <section id="galeria-fotografica" class="seccion-carrusel">
+        <div class="section-header">
+            <span class="subtitulo-seccion">Miradas del Oficio</span>
+            <h2>Galería del Taller</h2>
+            <p class="descripcion-catalogo">Recorre el proceso en el barro, los detalles de nuestras piezas y la inspiración de Sogamoso.</p>
         </div>
 
-        <div class="product">
-            <img src="assets/img/producto3.jpg" alt="Producto 1">
-            <h3>Producto 3</h3>
-            <p>Descripción del producto 3.</p>
-            <button class="btn-agregar">Agregar al Carrito</button>
+        <div class="carrusel-contenedor" id="carruselFotografias">
+            <button id="btnSlidePrev" class="carrusel-btn prev" type="button" aria-label="Fotografía anterior">&#10094;</button>
+
+            <div class="carrusel-ventana">
+                <div class="carrusel-pista" id="carruselPista">
+                    <!-- Cambia estas rutas e imágenes según las fotos que tengas en assets/img/ -->
+                    <figure class="carrusel-slide">
+                        <img src="assets/img/galeria1.jpg" alt="Moldeado artesanal en arcilla" onerror="this.src='assets/img/producto1.jpg'">
+                        <figcaption class="carrusel-caption">
+                            <span class="etiqueta-cielo">Proceso Artesanal</span>
+                            <p>Moldeado a mano con arcilla natural de la región.</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="carrusel-slide">
+                        <img src="assets/img/galeria2.jpg" alt="Piezas de barro secando en el taller" onerror="this.src='assets/img/producto2.jpg'">
+                        <figcaption class="carrusel-caption">
+                            <span class="etiqueta-verde">Tradición Viva</span>
+                            <p>El equilibrio entre la tierra, el aire y el tiempo del secado.</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="carrusel-slide">
+                        <img src="assets/img/galeria3.jpg" alt="Acabados y detalles de alfarería" onerror="this.src='assets/img/producto3.jpg'">
+                        <figcaption class="carrusel-caption">
+                            <span class="etiqueta-terracota">Esencia Eterna</span>
+                            <p>Cada pieza conserva el sello único de nuestras artesanas.</p>
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+
+            <button id="btnSlideNext" class="carrusel-btn next" type="button" aria-label="Fotografía siguiente">&#10095;</button>
         </div>
 
-        <div class="product">
-            <img src="assets/img/producto4.jpg" alt="Producto 1">
-            <h3>Producto 4</h3>
-            <p>Descripción del producto 4.</p>
-            <button class="btn-agregar">Agregar al Carrito</button>
-        </div>
-
-        <div class="product">
-            <img src="assets/img/producto5.jpg" alt="Producto 1">
-            <h3>Producto 5</h3>
-            <p>Descripción del producto 5.</p>
-            <button class="btn-agregar">Agregar al Carrito</button>
-        </div>
-
-
+        <div class="carrusel-indicadores" id="carruselIndicadores" aria-label="Indicadores de diapositivas"></div>
     </section>
 
-    <script src="assets/script.js"></script>
+    <!-- Sección Quiénes Somos (Historia, Misión, Visión) -->
+    <section class="sobre-nosotros" id="sobre-nosotros">
+        <div class="section-header">
+            <span class="subtitulo-seccion">Nuestra Esencia</span>
+            <h2>El Alma del Taller</h2>
+        </div>
 
+        <div class="historia-destacada">
+            <p><strong>Terra Vida</strong> nació en Sogamoso, Boyacá —una tierra de profundas raíces ancestrales alfareras— gracias a la iniciativa de mujeres emprendedoras que vieron en la arcilla una oportunidad para crear, innovar y honrar su territorio. Inspiradas en la riqueza de nuestra naturaleza, transformamos el barro con nuestras propias manos para dar vida a piezas únicas, funcionales y cargadas de identidad. Cada creación guarda el calor del oficio tradicional y la mirada fresca de quienes construyen futuro desde el arte.</p>
+        </div>
+
+        <div class="grid-mision-vision">
+            <div class="card-filosofia borde-terracota">
+                <h3>Misión</h3>
+                <p>Crear piezas de alfarería artesanal únicas y con identidad propia, elaboradas a mano por mujeres emprendedoras en Sogamoso, Boyacá. Transformamos la arcilla inspiradas en la naturaleza para llevar calidez, arte y tradición renovada a cada espacio, impulsando el desarrollo cultural y económico de nuestra región.</p>
+            </div>
+
+            <div class="card-filosofia borde-verde">
+                <h3>Visión</h3>
+                <p>Consolidarnos como un referente de alfarería contemporánea y diseño artesanal en Colombia, reconocidos por la excelencia de nuestras piezas, la innovación en el oficio del barro y el liderazgo femenino que mantiene viva la herencia alfarera boyacense.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catálogo de Productos -->
+    <section class="productos-destacados" id="productos-destacados">
+        <div class="section-header">
+            <span class="subtitulo-seccion">Colección Artesanal</span>
+            <h2>Productos Destacados</h2>
+            <p class="descripcion-catalogo">Cada pieza es moldeada y acabada a mano, por lo que posee texturas y matices irrepetibles.</p>
+        </div>
+
+        <p id="mensajeSinResultados" class="mensaje-vacio" style="display: none;">No encontramos piezas con ese nombre. Intenta con otra búsqueda.</p>
+
+        <div class="grid-productos" id="listaProductos">
+            <article class="product" data-nombre="Producto 1" data-precio="45000">
+                <div class="img-wrapper">
+                    <img src="assets/img/producto1.jpg" alt="Producto 1">
+                </div>
+                <div class="product-info">
+                    <span class="tag-pieza tag-terracota">Hecho a mano</span>
+                    <h3>Producto 1</h3>
+                    <p class="desc">Descripción del producto 1. Pieza moldeada a mano en barro natural.</p>
+                    <p class="precio">$45.000 COP</p>
+                    <button class="btn-agregar" type="button">Agregar al Carrito</button>
+                </div>
+            </article>
+
+            <article class="product" data-nombre="Producto 2" data-precio="60000">
+                <div class="img-wrapper">
+                    <img src="assets/img/producto2.jpg" alt="Producto 2">
+                </div>
+                <div class="product-info">
+                    <span class="tag-pieza tag-verde">Arcilla viva</span>
+                    <h3>Producto 2</h3>
+                    <p class="desc">Descripción del producto 2. Acabado orgánico de alta resistencia.</p>
+                    <p class="precio">$60.000 COP</p>
+                    <button class="btn-agregar" type="button">Agregar al Carrito</button>
+                </div>
+            </article>
+
+            <article class="product" data-nombre="Producto 3" data-precio="55000">
+                <div class="img-wrapper">
+                    <img src="assets/img/producto3.jpg" alt="Producto 3">
+                </div>
+                <div class="product-info">
+                    <span class="tag-pieza tag-cielo">Sogamoso</span>
+                    <h3>Producto 3</h3>
+                    <p class="desc">Descripción del producto 3. Diseño inspirado en la naturaleza boyacense.</p>
+                    <p class="precio">$55.000 COP</p>
+                    <button class="btn-agregar" type="button">Agregar al Carrito</button>
+                </div>
+            </article>
+
+            <article class="product" data-nombre="Producto 4" data-precio="75000">
+                <div class="img-wrapper">
+                    <img src="assets/img/producto4.jpg" alt="Producto 4">
+                </div>
+                <div class="product-info">
+                    <span class="tag-pieza tag-terracota">Pieza única</span>
+                    <h3>Producto 4</h3>
+                    <p class="desc">Descripción del producto 4. Ideal para dar calidez a tus espacios.</p>
+                    <p class="precio">$75.000 COP</p>
+                    <button class="btn-agregar" type="button">Agregar al Carrito</button>
+                </div>
+            </article>
+
+            <article class="product" data-nombre="Producto 5" data-precio="50000">
+                <div class="img-wrapper">
+                    <img src="assets/img/producto5.jpg" alt="Producto 5">
+                </div>
+                <div class="product-info">
+                    <span class="tag-pieza tag-verde">Tradición</span>
+                    <h3>Producto 5</h3>
+                    <p class="desc">Descripción del producto 5. Tradición alfarera de Sogamoso.</p>
+                    <p class="precio">$50.000 COP</p>
+                    <button class="btn-agregar" type="button">Agregar al Carrito</button>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Pie de página -->
+    <footer class="footer">
+        <div class="footer-content">
+            <h3>Terra Vida</h3>
+            <p class="footer-slogan">Manos que crean esencia eterna</p>
+            <p>Taller artesanal en Sogamoso, Boyacá • Mujeres emprendedoras</p>
+            <a href="https://instagram.com" target="_blank" rel="noopener" class="btn-instagram">Síguenos en Instagram</a>
+        </div>
+    </footer>
+
+    <!-- Panel Lateral del Carrito (Drawer) -->
+    <div id="overlayCarrito" class="overlay-carrito"></div>
+    <aside id="drawerCarrito" class="drawer-carrito" aria-hidden="true">
+        <div class="drawer-header">
+            <h3>Tu Selección Artesanal</h3>
+            <button id="btnCerrarCarrito" class="btn-cerrar" type="button">&times;</button>
+        </div>
+
+        <div id="itemsCarrito" class="drawer-body">
+            <p class="carrito-vacio">Aún no has agregado piezas a tu carrito.</p>
+        </div>
+
+        <div class="drawer-footer">
+            <div class="total-row">
+                <span>Total estimado:</span>
+                <strong id="totalCarrito">$0 COP</strong>
+            </div>
+            <input type="text" id="nombreCliente" placeholder="Tu nombre completo" class="input-cliente">
+            <input type="text" id="ciudadCliente" placeholder="Ciudad de envío" class="input-cliente">
+            <button id="btnFinalizarWhatsapp" class="btn-whatsapp" type="button">
+                Hacer pedido por WhatsApp
+            </button>
+        </div>
+    </aside>
+
+    <!-- Notificación Toast -->
+    <div id="toastNotificacion" class="toast">Pieza agregada al carrito</div>
+
+    <script src="assets/script.js"></script>
 </body>
 
 </html>
