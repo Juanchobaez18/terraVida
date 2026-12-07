@@ -1,4 +1,14 @@
 document.addEventListener("DOMContentLoaded", () => {
+    // 0. Sombra sutil en la barra de navegación al desplazarse
+    const navbar = document.getElementById("navbar");
+    if (navbar) {
+        const actualizarNavbarScroll = () => {
+            navbar.classList.toggle("scrolled", window.scrollY > 18);
+        };
+        actualizarNavbarScroll();
+        window.addEventListener("scroll", actualizarNavbarScroll, { passive: true });
+    }
+
     // Menú móvil
     const navToggle = document.getElementById("navToggle");
     const navLinks = document.querySelector(".nav-links");
@@ -14,6 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
             link.addEventListener("click", () => {
                 navLinks.classList.remove("abierto");
                 navToggle.setAttribute("aria-expanded", "false");
+                navToggle.setAttribute("aria-label", "Abrir menú");
             });
         });
     }
@@ -61,7 +72,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const btnSilenciar = document.getElementById("btnSilenciar");
 
     if (video) {
-        // Si el poster no existe o tarda en cargar, dejamos el video transparente para ver la portada con los colores de marca
         video.style.backgroundColor = "transparent";
 
         video.addEventListener("error", () => {
@@ -69,6 +79,18 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         if (btnPlayPause && btnSilenciar) {
+            const labelPlay = btnPlayPause.querySelector("span");
+            const labelMute = btnSilenciar.querySelector("span");
+
+            const sincronizarEstadoPlay = () => {
+                if (labelPlay) {
+                    labelPlay.textContent = video.paused ? "Reproducir" : "Pausar";
+                }
+            };
+
+            video.addEventListener("play", sincronizarEstadoPlay);
+            video.addEventListener("pause", sincronizarEstadoPlay);
+
             btnPlayPause.addEventListener("click", () => {
                 if (video.paused) {
                     video.play();
@@ -79,7 +101,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
             btnSilenciar.addEventListener("click", () => {
                 video.muted = !video.muted;
-                btnSilenciar.textContent = video.muted ? "Activar sonido" : "Silenciar sonido";
+                if (labelMute) {
+                    labelMute.textContent = video.muted ? "Activar sonido" : "Silenciar sonido";
+                }
             });
         }
     }
@@ -90,6 +114,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const btnPrev = document.getElementById("btnSlidePrev");
     const btnNext = document.getElementById("btnSlideNext");
     const indicadoresContenedor = document.getElementById("carruselIndicadores");
+    const contadorCarrusel = document.getElementById("carruselContador");
     let indiceActual = 0;
 
     if (pista && slides.length > 0 && indicadoresContenedor) {
@@ -104,13 +129,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const dots = Array.from(indicadoresContenedor.querySelectorAll(".carrusel-dot"));
 
+        function actualizarContadorCarrusel() {
+            if (!contadorCarrusel) return;
+            const actual = String(indiceActual + 1).padStart(2, "0");
+            const total = String(slides.length).padStart(2, "0");
+            contadorCarrusel.textContent = `${actual} / ${total}`;
+        }
+
         function irASlide(nuevoIndice) {
             indiceActual = (nuevoIndice + slides.length) % slides.length;
             pista.style.transform = `translateX(-${indiceActual * 100}%)`;
             dots.forEach((dot, idx) => {
                 dot.classList.toggle("activo", idx === indiceActual);
             });
+            actualizarContadorCarrusel();
         }
+
+        actualizarContadorCarrusel();
 
         if (btnPrev) {
             btnPrev.addEventListener("click", () => irASlide(indiceActual - 1));
@@ -125,6 +160,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (carruselContenedor) {
             carruselContenedor.addEventListener("mouseenter", () => clearInterval(carruselTimer));
             carruselContenedor.addEventListener("mouseleave", () => {
+                clearInterval(carruselTimer);
                 carruselTimer = setInterval(() => irASlide(indiceActual + 1), 6500);
             });
         }
@@ -144,21 +180,28 @@ document.addEventListener("DOMContentLoaded", () => {
         }, { passive: true });
     }
 
-    // 3. Buscador en tiempo real
+    // 3. Buscador en tiempo real + Filtros por categoría
     const inputBuscar = document.getElementById("inputBuscar");
     const btnBuscar = document.getElementById("btnBuscar");
     const tarjetasProductos = document.querySelectorAll(".product");
     const mensajeSinResultados = document.getElementById("mensajeSinResultados");
+    const contadorResultados = document.getElementById("contadorResultados");
+    const botonesCategoria = document.querySelectorAll(".filtro-pill");
+    let categoriaActiva = "todas";
 
     function filtrarProductos() {
-        const texto = inputBuscar.value.toLowerCase().trim();
+        const texto = inputBuscar ? inputBuscar.value.toLowerCase().trim() : "";
         let visibles = 0;
 
         tarjetasProductos.forEach((tarjeta) => {
             const titulo = tarjeta.querySelector("h3").textContent.toLowerCase();
             const desc = tarjeta.querySelector(".desc").textContent.toLowerCase();
+            const categoria = (tarjeta.dataset.categoria || "").toLowerCase();
 
-            if (titulo.includes(texto) || desc.includes(texto)) {
+            const coincideTexto = !texto || titulo.includes(texto) || desc.includes(texto) || categoria.includes(texto);
+            const coincideCategoria = categoriaActiva === "todas" || categoria === categoriaActiva.toLowerCase();
+
+            if (coincideTexto && coincideCategoria) {
                 tarjeta.style.display = "flex";
                 visibles++;
             } else {
@@ -166,16 +209,94 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
 
-        mensajeSinResultados.style.display = visibles === 0 ? "block" : "none";
+        if (mensajeSinResultados) {
+            mensajeSinResultados.style.display = visibles === 0 ? "block" : "none";
+        }
+        if (contadorResultados) {
+            contadorResultados.textContent = visibles === 1 ? "1 pieza disponible" : `${visibles} piezas disponibles`;
+        }
     }
 
-    inputBuscar.addEventListener("input", filtrarProductos);
-    btnBuscar.addEventListener("click", () => {
-        filtrarProductos();
-        document.getElementById("productos-destacados").scrollIntoView({ behavior: "smooth" });
+    botonesCategoria.forEach((boton) => {
+        boton.addEventListener("click", () => {
+            botonesCategoria.forEach((b) => b.classList.remove("activo"));
+            boton.classList.add("activo");
+            categoriaActiva = boton.dataset.categoria || "todas";
+            filtrarProductos();
+        });
     });
 
-    // 4. Carrito de compras y cierre por WhatsApp
+    if (inputBuscar) {
+        inputBuscar.addEventListener("input", filtrarProductos);
+    }
+    if (btnBuscar) {
+        btnBuscar.addEventListener("click", () => {
+            filtrarProductos();
+            document.getElementById("productos-destacados").scrollIntoView({ behavior: "smooth" });
+        });
+    }
+
+    // 4. Lightbox para ampliar fotografías de productos y galería
+    const lightbox = document.getElementById("lightboxModal");
+    const lightboxImg = document.getElementById("lightboxImagen");
+    const lightboxTexto = document.getElementById("lightboxTexto");
+    const btnCerrarLightbox = document.getElementById("btnCerrarLightbox");
+
+    function abrirLightbox(src, alt, texto) {
+        if (!lightbox || !lightboxImg) return;
+        lightboxImg.src = src;
+        lightboxImg.alt = alt || "";
+        if (lightboxTexto) {
+            lightboxTexto.textContent = texto || alt || "";
+        }
+        lightbox.classList.add("abierto");
+        lightbox.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+    }
+
+    function cerrarLightbox() {
+        if (!lightbox || !lightbox.classList.contains("abierto")) return;
+        lightbox.classList.remove("abierto");
+        lightbox.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+    }
+
+    document.querySelectorAll(".btn-zoom").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const tarjeta = btn.closest(".product");
+            if (!tarjeta) return;
+            const img = tarjeta.querySelector("img");
+            const titulo = tarjeta.querySelector("h3")?.textContent || "";
+            const desc = tarjeta.querySelector(".desc")?.textContent || "";
+            if (img) {
+                abrirLightbox(img.src, img.alt, `${titulo} — ${desc}`);
+            }
+        });
+    });
+
+    document.querySelectorAll(".carrusel-slide").forEach((slide) => {
+        const media = slide.querySelector(".carrusel-media");
+        const img = slide.querySelector("img");
+        const caption = slide.querySelector(".carrusel-caption p");
+        if (media && img) {
+            media.addEventListener("click", () => {
+                abrirLightbox(img.src, img.alt, caption ? caption.textContent : img.alt);
+            });
+        }
+    });
+
+    if (btnCerrarLightbox) {
+        btnCerrarLightbox.addEventListener("click", cerrarLightbox);
+    }
+    if (lightbox) {
+        lightbox.addEventListener("click", (e) => {
+            if (e.target === lightbox) {
+                cerrarLightbox();
+            }
+        });
+    }
+
+    // 5. Carrito de compras y cierre por WhatsApp
     // IMPORTANTE: Cambia este número por el WhatsApp real de Terra Vida (con código de país 57)
     const TELEFONO_WHATSAPP = "573208310737";
 
@@ -200,7 +321,9 @@ document.addEventListener("DOMContentLoaded", () => {
         drawerCarrito.classList.remove("abierto");
         overlayCarrito.classList.remove("activo");
         drawerCarrito.setAttribute("aria-hidden", "true");
-        document.body.style.overflow = "";
+        if (!lightbox || !lightbox.classList.contains("abierto")) {
+            document.body.style.overflow = "";
+        }
     }
 
     btnAbrirCarrito.addEventListener("click", abrirCarrito);
@@ -208,6 +331,7 @@ document.addEventListener("DOMContentLoaded", () => {
     overlayCarrito.addEventListener("click", cerrarCarrito);
     document.addEventListener("keydown", (evento) => {
         if (evento.key === "Escape") {
+            cerrarLightbox();
             cerrarCarrito();
             if (navLinks) {
                 navLinks.classList.remove("abierto");
@@ -216,22 +340,35 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
+    let toastTimer;
     function mostrarToast(mensaje) {
         toast.textContent = mensaje;
         toast.classList.add("mostrar");
-        setTimeout(() => toast.classList.remove("mostrar"), 2200);
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("mostrar"), 2400);
     }
 
     function formatearPesos(valor) {
         return "$" + valor.toLocaleString("es-CO") + " COP";
     }
 
+    const HTML_CARRITO_VACIO = `
+        <div class="carrito-vacio-wrap">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            <p class="carrito-vacio">Aún no has agregado piezas a tu carrito.</p>
+        </div>
+    `;
+
     function actualizarVistaCarrito() {
         const totalUnidades = carrito.reduce((acc, item) => acc + item.cantidad, 0);
         contadorCarrito.textContent = totalUnidades;
 
         if (carrito.length === 0) {
-            itemsCarritoContenedor.innerHTML = '<p class="carrito-vacio">Aún no has agregado piezas a tu carrito.</p>';
+            itemsCarritoContenedor.innerHTML = HTML_CARRITO_VACIO;
             totalCarrito.textContent = "$0 COP";
             return;
         }
@@ -244,14 +381,15 @@ document.addEventListener("DOMContentLoaded", () => {
             sumaTotal += subtotal;
             html += `
                 <div class="item-carrito">
-                    <div>
+                    <img class="item-thumb" src="${item.imagen}" alt="${item.nombre}">
+                    <div class="item-detalle">
                         <strong>${item.nombre}</strong>
-                        <p style="font-size: 0.85rem; color: #564C46;">${formatearPesos(item.precio)} c/u</p>
+                        <p class="item-precio-unit">${formatearPesos(item.precio)} c/u</p>
                     </div>
                     <div class="item-controles">
-                        <button type="button" onclick="cambiarCantidad(${index}, -1)">-</button>
+                        <button type="button" aria-label="Reducir cantidad" onclick="cambiarCantidad(${index}, -1)">-</button>
                         <span>${item.cantidad}</span>
-                        <button type="button" onclick="cambiarCantidad(${index}, 1)">+</button>
+                        <button type="button" aria-label="Aumentar cantidad" onclick="cambiarCantidad(${index}, 1)">+</button>
                     </div>
                 </div>
             `;
@@ -271,24 +409,34 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.querySelectorAll(".btn-agregar").forEach((boton) => {
         boton.addEventListener("click", (e) => {
-            const tarjeta = e.target.closest(".product");
+            const tarjeta = e.currentTarget.closest(".product");
             const nombre = tarjeta.dataset.nombre;
             const precio = parseInt(tarjeta.dataset.precio, 10);
-            const textoOriginal = boton.textContent;
+            const imagen = tarjeta.querySelector("img")?.getAttribute("src") || "";
+            const labelSpan = boton.querySelector("span");
+            const textoOriginal = labelSpan ? labelSpan.textContent : boton.textContent;
 
             const existente = carrito.find((item) => item.nombre === nombre);
             if (existente) {
                 existente.cantidad++;
             } else {
-                carrito.push({ nombre, precio, cantidad: 1 });
+                carrito.push({ nombre, precio, imagen, cantidad: 1 });
             }
 
             actualizarVistaCarrito();
             mostrarToast(`"${nombre}" agregado al carrito`);
-            boton.textContent = "Agregado ✓";
+            if (labelSpan) {
+                labelSpan.textContent = "Agregado ✓";
+            } else {
+                boton.textContent = "Agregado ✓";
+            }
             boton.classList.add("agregado");
             setTimeout(() => {
-                boton.textContent = textoOriginal;
+                if (labelSpan) {
+                    labelSpan.textContent = textoOriginal;
+                } else {
+                    boton.textContent = textoOriginal;
+                }
                 boton.classList.remove("agregado");
             }, 1200);
         });
