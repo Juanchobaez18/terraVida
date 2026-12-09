@@ -1076,103 +1076,144 @@ button, input {
    GALERÍA / CARRUSEL
 =========================== */
 .seccion-carrusel {
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 5rem 5%;
+    width: 100%;
+    padding: 4.8rem 0 4.5rem;
+    background: linear-gradient(180deg, rgba(243, 233, 215, 0.38), rgba(255, 253, 248, 0.72) 50%, rgba(243, 233, 215, 0.38));
+    border-top: 1px solid var(--borde-suave);
+    border-bottom: 1px solid var(--borde-suave);
+}
+
+.seccion-carrusel .section-header {
+    padding-inline: 5%;
 }
 
 .carrusel-contenedor {
     position: relative;
     display: flex;
     align-items: center;
+    width: 100%;
 }
 
 .carrusel-ventana {
     position: relative;
     width: 100%;
     overflow: hidden;
-    border-radius: var(--radio-lg);
-    border: 1px solid var(--borde-suave);
-    background-color: var(--blanco-hueso);
-    box-shadow: var(--sombra-elevada);
+    padding: 0.75rem 0 1.25rem;
+    touch-action: pan-y;
+    cursor: grab;
+}
+
+.carrusel-ventana.arrastrando {
+    cursor: grabbing;
 }
 
 .carrusel-contador {
-    position: absolute;
-    top: 16px;
-    right: 16px;
-    z-index: 8;
-    background: rgba(46, 33, 28, 0.72);
-    backdrop-filter: blur(8px);
-    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    background: var(--blanco-hueso);
+    border: 1px solid var(--borde-suave);
+    color: var(--tierra-profunda);
     font-size: 0.78rem;
     font-weight: 700;
     letter-spacing: 0.1em;
-    padding: 0.35rem 0.85rem;
+    padding: 0.34rem 0.85rem;
     border-radius: 999px;
     font-variant-numeric: tabular-nums;
 }
 
 .carrusel-pista {
     display: flex;
-    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    align-items: stretch;
+    gap: 1.35rem;
+    padding-inline: 1.35rem;
+    width: max-content;
+    will-change: transform;
+    user-select: none;
 }
 
 .carrusel-slide {
-    min-width: 100%;
+    flex: 0 0 auto;
+    width: auto;
     position: relative;
+    border-radius: var(--radio-md);
+    overflow: hidden;
+    border: 1px solid var(--borde-suave);
+    background: var(--blanco-hueso);
+    box-shadow: var(--sombra-suave);
+    display: flex;
+    flex-direction: column;
+    transition: transform var(--transicion), box-shadow var(--transicion), border-color var(--transicion);
 }
 
-/* Fondo difuminado ambiental para fotos verticales y horizontales sin bordes vacíos */
+.carrusel-slide:hover {
+    transform: translateY(-6px);
+    border-color: rgba(184, 81, 45, 0.48);
+    box-shadow: var(--sombra-elevada);
+}
+
+/* Cada fotografía conserva su proporción natural completa a altura uniforme */
 .carrusel-media {
     position: relative;
-    width: 100%;
-    height: 460px;
+    height: 390px;
     overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #2E211C;
+    background: var(--crema-calida);
     cursor: zoom-in;
 }
 
-.carrusel-media::before {
-    content: "";
-    position: absolute;
-    inset: -24px;
-    background-image: var(--slide-bg);
-    background-size: cover;
-    background-position: center;
-    filter: blur(22px) brightness(0.55) saturate(1.1);
-    transform: scale(1.08);
+.carrusel-media img {
+    height: 100%;
+    width: auto;
+    max-width: none;
+    display: block;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.carrusel-media img {
-    position: relative;
-    z-index: 1;
-    max-width: 100%;
-    max-height: 100%;
-    width: auto;
-    height: auto;
-    object-fit: contain;
-    display: block;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.32);
+.carrusel-slide:hover .carrusel-media img {
+    transform: scale(1.04);
+}
+
+.carrusel-zoom-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 253, 248, 0.8);
+    background: rgba(46, 33, 28, 0.58);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity var(--transicion), transform var(--transicion), background-color var(--transicion);
+    pointer-events: none;
+}
+
+.carrusel-slide:hover .carrusel-zoom-badge {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 .carrusel-caption {
-    padding: 1.25rem 1.75rem;
+    width: 0;
+    min-width: 100%;
+    padding: 0.9rem 1.05rem 1rem;
     background: var(--blanco-hueso);
     border-top: 1px solid var(--borde-suave);
     display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.85rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.42rem;
+    flex: 1;
 }
 
 .carrusel-caption p {
     color: var(--tierra-profunda);
     font-weight: 500;
-    font-size: 0.98rem;
+    font-size: 0.88rem;
+    line-height: 1.42;
 }
 
 .etiqueta-cielo,
@@ -1193,7 +1234,7 @@ button, input {
 
 .carrusel-btn {
     position: absolute;
-    top: 230px;
+    top: 50%;
     transform: translateY(-50%);
     z-index: 10;
     width: 46px;
@@ -1215,14 +1256,56 @@ button, input {
     transform: translateY(-50%) scale(1.06);
 }
 
-.carrusel-btn.prev { left: 16px; }
-.carrusel-btn.next { right: 16px; }
+.carrusel-btn.prev { left: 24px; }
+.carrusel-btn.next { right: 24px; }
+
+.carrusel-barra-inferior {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.9rem 1.25rem;
+    margin-top: 1rem;
+    padding-inline: 5%;
+}
 
 .carrusel-indicadores {
     display: flex;
     justify-content: center;
     gap: 0.55rem;
-    margin-top: 1.25rem;
+}
+
+.carrusel-auto-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.36rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid var(--borde-suave);
+    background: var(--blanco-hueso);
+    color: var(--texto-suave);
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color var(--transicion), color var(--transicion), background-color var(--transicion);
+}
+
+.carrusel-auto-btn:hover {
+    border-color: var(--terracota);
+    color: var(--terracota);
+}
+
+.auto-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--verde-naturaleza);
+    box-shadow: 0 0 0 3px rgba(67, 108, 77, 0.2);
+}
+
+.carrusel-auto-btn[aria-pressed="true"] .auto-dot {
+    background: var(--texto-sutil);
+    box-shadow: none;
 }
 
 .carrusel-dot {
@@ -1679,6 +1762,13 @@ button, input {
         opacity: 1;
         transform: none;
     }
+    .carrusel-media img,
+    .carrusel-slide.activo .carrusel-media img,
+    .carrusel-caption,
+    .carrusel-slide.activo .carrusel-caption {
+        transform: none;
+        opacity: 1;
+    }
 }
 
 /* ===========================
@@ -1753,9 +1843,12 @@ button, input {
     }
 
     .productos-destacados,
-    .sobre-nosotros,
-    .seccion-carrusel {
+    .sobre-nosotros {
         padding: 3.8rem 4%;
+    }
+
+    .seccion-carrusel {
+        padding: 3.8rem 0;
     }
 
     .catalogo-toolbar {
@@ -1768,7 +1861,8 @@ button, input {
         gap: 1.15rem;
     }
 
-    .btn-zoom {
+    .btn-zoom,
+    .carrusel-zoom-badge {
         opacity: 1;
         transform: none;
     }
@@ -1783,14 +1877,15 @@ button, input {
     }
 
     .carrusel-btn {
-        top: 160px;
+        top: 50%;
         width: 40px;
         height: 40px;
     }
 }
 
 @media (hover: none) {
-    .btn-zoom {
+    .btn-zoom,
+    .carrusel-zoom-badge {
         opacity: 1;
         transform: none;
     }
@@ -1827,12 +1922,17 @@ button, input {
         grid-template-columns: 1fr;
     }
 
+    .carrusel-pista {
+        gap: 0.9rem;
+        padding-inline: 0.9rem;
+    }
+
     .carrusel-media {
-        height: 260px;
+        height: 230px;
     }
 
     .carrusel-btn {
-        top: 130px;
+        top: 50%;
     }
 
     .carrusel-btn.prev {
@@ -1848,10 +1948,13 @@ button, input {
     }
 
     .carrusel-caption {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.4rem;
-        padding: 1rem 1.15rem;
+        gap: 0.35rem;
+        padding: 0.72rem 0.8rem;
+    }
+
+    .carrusel-caption p {
+        font-size: 0.8rem;
+        line-height: 1.35;
     }
 
     .footer-brand {

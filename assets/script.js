@@ -108,76 +108,242 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // 2. Carrusel de fotografías
+    // 2. Carrusel de fotografías con deslizamiento continuo, fluido y automático
     const pista = document.getElementById("carruselPista");
-    const slides = pista ? Array.from(pista.querySelectorAll(".carrusel-slide")) : [];
+    const ventanaCarrusel = document.getElementById("carruselVentana");
+    const slidesOriginales = pista ? Array.from(pista.querySelectorAll(".carrusel-slide")) : [];
     const btnPrev = document.getElementById("btnSlidePrev");
     const btnNext = document.getElementById("btnSlideNext");
     const indicadoresContenedor = document.getElementById("carruselIndicadores");
     const contadorCarrusel = document.getElementById("carruselContador");
-    let indiceActual = 0;
+    const btnCarruselAuto = document.getElementById("btnCarruselAuto");
+    const carruselContenedor = document.getElementById("carruselFotografias");
+    const VELOCIDAD_PX_SEG = 52;
+    const prefiereMovimientoReducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (pista && slides.length > 0 && indicadoresContenedor) {
-        slides.forEach((_, i) => {
+    let offset = 0;
+    let anchoCiclo = 0;
+    let posicionesSlides = [];
+    let indiceActual = 0;
+    let pausadoManual = prefiereMovimientoReducido;
+    let pausadoHover = false;
+    let arrastrando = false;
+    let seMovioArrastre = false;
+    let ignorarClickHasta = 0;
+    let animacionSalto = null;
+    let ultimoTiempo = null;
+
+    if (pista && slidesOriginales.length > 0 && indicadoresContenedor) {
+        // Duplica las diapositivas para lograr un bucle horizontal continuo sin cortes
+        const clones = slidesOriginales.map((slide) => {
+            const clon = slide.cloneNode(true);
+            clon.setAttribute("aria-hidden", "true");
+            return clon;
+        });
+        clones.forEach((clon) => pista.appendChild(clon));
+        const primerClon = clones[0];
+
+        slidesOriginales.forEach((_, i) => {
             const dot = document.createElement("button");
             dot.type = "button";
             dot.className = "carrusel-dot" + (i === 0 ? " activo" : "");
             dot.setAttribute("aria-label", `Ir a fotografía ${i + 1}`);
-            dot.addEventListener("click", () => irASlide(i));
+            dot.addEventListener("click", () => deslizarHaciaIndice(i, 0));
             indicadoresContenedor.appendChild(dot);
         });
 
         const dots = Array.from(indicadoresContenedor.querySelectorAll(".carrusel-dot"));
 
-        function actualizarContadorCarrusel() {
-            if (!contadorCarrusel) return;
-            const actual = String(indiceActual + 1).padStart(2, "0");
-            const total = String(slides.length).padStart(2, "0");
-            contadorCarrusel.textContent = `${actual} / ${total}`;
+        function medirPista() {
+            const inicio = slidesOriginales[0].offsetLeft;
+            anchoCiclo = primerClon.offsetLeft - inicio;
+            posicionesSlides = slidesOriginales.map((slide) => slide.offsetLeft - inicio);
+            offset = normalizarOffset(offset);
+            renderizarPista();
         }
 
-        function irASlide(nuevoIndice) {
-            indiceActual = (nuevoIndice + slides.length) % slides.length;
-            pista.style.transform = `translateX(-${indiceActual * 100}%)`;
-            dots.forEach((dot, idx) => {
-                dot.classList.toggle("activo", idx === indiceActual);
-            });
-            actualizarContadorCarrusel();
+        function normalizarOffset(valor) {
+            if (anchoCiclo <= 0) return 0;
+            return ((valor % anchoCiclo) + anchoCiclo) % anchoCiclo;
         }
 
-        actualizarContadorCarrusel();
+        function actualizarIndicadores() {
+            if (posicionesSlides.length === 0 || anchoCiclo <= 0) return;
+            let nuevoIndice = 0;
+            let mejorDistancia = Infinity;
+
+            for (let i = 0; i < posicionesSlides.length; i++) {
+                const pos = posicionesSlides[i];
+                const dist = Math.min(
+                    Math.abs(offset - pos),
+                    Math.abs(offset - (pos + anchoCiclo)),
+                    Math.abs(offset + anchoCiclo - pos)
+                );
+                if (dist < mejorDistancia) {
+                    mejorDistancia = dist;
+                    nuevoIndice = i;
+                }
+            }
+
+            if (nuevoIndice !== indiceActual) {
+                indiceActual = nuevoIndice;
+                dots.forEach((dot, idx) => {
+                    dot.classList.toggle("activo", idx === indiceActual);
+                });
+            }
+            if (contadorCarrusel) {
+                const actual = String(indiceActual + 1).padStart(2, "0");
+                const total = String(slidesOriginales.length).padStart(2, "0");
+                contadorCarrusel.textContent = `${actual} / ${total}`;
+            }
+        }
+
+        function renderizarPista() {
+            pista.style.transform = `translate3d(-${offset}px, 0, 0)`;
+            actualizarIndicadores();
+        }
+
+        function actualizarBotonAuto() {
+            if (!btnCarruselAuto) return;
+            const label = btnCarruselAuto.querySelector("span:last-child");
+            btnCarruselAuto.setAttribute("aria-pressed", pausadoManual ? "true" : "false");
+            btnCarruselAuto.setAttribute(
+                "aria-label",
+                pausadoManual ? "Reanudar deslizamiento automático" : "Pausar deslizamiento automático"
+            );
+            if (label) {
+                label.textContent = pausadoManual ? "Pausado" : "Automático";
+            }
+        }
+
+        function deslizarHaciaIndice(objetivoIndice, direccion = 0) {
+            if (posicionesSlides.length === 0 || anchoCiclo <= 0) return;
+            const total = slidesOriginales.length;
+            const idxNormalizado = ((objetivoIndice % total) + total) % total;
+            const objetivoOffset = posicionesSlides[idxNormalizado];
+            let delta = objetivoOffset - offset;
+
+            if (direccion > 0 && delta <= 10) {
+                delta += anchoCiclo;
+            } else if (direccion < 0 && delta >= -10) {
+                delta -= anchoCiclo;
+            } else if (direccion === 0) {
+                if (delta > anchoCiclo / 2) delta -= anchoCiclo;
+                if (delta < -anchoCiclo / 2) delta += anchoCiclo;
+            }
+
+            animacionSalto = {
+                inicio: offset,
+                delta,
+                t0: performance.now(),
+                duracion: 500
+            };
+        }
+
+        function animarCarrusel(ahora) {
+            if (ultimoTiempo === null) {
+                ultimoTiempo = ahora;
+            }
+            const dt = Math.min((ahora - ultimoTiempo) / 1000, 0.05);
+            ultimoTiempo = ahora;
+
+            if (animacionSalto) {
+                const progreso = Math.min((ahora - animacionSalto.t0) / animacionSalto.duracion, 1);
+                const ease = 1 - Math.pow(1 - progreso, 3);
+                offset = normalizarOffset(animacionSalto.inicio + animacionSalto.delta * ease);
+                renderizarPista();
+                if (progreso >= 1) {
+                    animacionSalto = null;
+                }
+            } else {
+                const modalAbierto = document.getElementById("lightboxModal")?.classList.contains("abierto");
+                if (!pausadoManual && !pausadoHover && !arrastrando && !document.hidden && !modalAbierto && anchoCiclo > 0) {
+                    offset = normalizarOffset(offset + VELOCIDAD_PX_SEG * dt);
+                    renderizarPista();
+                }
+            }
+
+            requestAnimationFrame(animarCarrusel);
+        }
+
+        medirPista();
+        actualizarBotonAuto();
+        window.addEventListener("resize", medirPista);
+        window.addEventListener("load", medirPista);
+        requestAnimationFrame(animarCarrusel);
 
         if (btnPrev) {
-            btnPrev.addEventListener("click", () => irASlide(indiceActual - 1));
+            btnPrev.addEventListener("click", () => deslizarHaciaIndice(indiceActual - 1, -1));
         }
 
         if (btnNext) {
-            btnNext.addEventListener("click", () => irASlide(indiceActual + 1));
+            btnNext.addEventListener("click", () => deslizarHaciaIndice(indiceActual + 1, 1));
         }
 
-        let carruselTimer = setInterval(() => irASlide(indiceActual + 1), 6500);
-        const carruselContenedor = document.getElementById("carruselFotografias");
-        if (carruselContenedor) {
-            carruselContenedor.addEventListener("mouseenter", () => clearInterval(carruselTimer));
-            carruselContenedor.addEventListener("mouseleave", () => {
-                clearInterval(carruselTimer);
-                carruselTimer = setInterval(() => irASlide(indiceActual + 1), 6500);
+        if (btnCarruselAuto) {
+            btnCarruselAuto.addEventListener("click", () => {
+                pausadoManual = !pausadoManual;
+                actualizarBotonAuto();
             });
         }
 
-        // Soporte para deslizar con el dedo en móviles
-        let touchStartX = 0;
-        pista.addEventListener("touchstart", (e) => {
-            touchStartX = e.changedTouches[0].screenX;
-        }, { passive: true });
+        if (carruselContenedor) {
+            carruselContenedor.addEventListener("mouseenter", () => {
+                pausadoHover = true;
+            });
+            carruselContenedor.addEventListener("mouseleave", () => {
+                pausadoHover = false;
+            });
+            carruselContenedor.addEventListener("keydown", (e) => {
+                if (e.key === "ArrowLeft") {
+                    e.preventDefault();
+                    deslizarHaciaIndice(indiceActual - 1, -1);
+                } else if (e.key === "ArrowRight") {
+                    e.preventDefault();
+                    deslizarHaciaIndice(indiceActual + 1, 1);
+                }
+            });
+        }
 
-        pista.addEventListener("touchend", (e) => {
-            const touchEndX = e.changedTouches[0].screenX;
-            const diferencia = touchStartX - touchEndX;
-            if (Math.abs(diferencia) > 45) {
-                irASlide(diferencia > 0 ? indiceActual + 1 : indiceActual - 1);
-            }
-        }, { passive: true });
+        // Arrastre con mouse o dedo sobre la pista
+        if (ventanaCarrusel) {
+            let startX = 0;
+            let startOffset = 0;
+
+            ventanaCarrusel.addEventListener("pointerdown", (e) => {
+                if (e.button !== 0 && e.pointerType === "mouse") return;
+                arrastrando = true;
+                seMovioArrastre = false;
+                animacionSalto = null;
+                startX = e.clientX;
+                startOffset = offset;
+                ventanaCarrusel.classList.add("arrastrando");
+            });
+
+            window.addEventListener("pointermove", (e) => {
+                if (!arrastrando) return;
+                const dx = e.clientX - startX;
+                if (Math.abs(dx) > 6) {
+                    seMovioArrastre = true;
+                }
+                if (seMovioArrastre) {
+                    offset = normalizarOffset(startOffset - dx);
+                    renderizarPista();
+                }
+            });
+
+            const finalizarArrastre = () => {
+                if (!arrastrando) return;
+                arrastrando = false;
+                ventanaCarrusel.classList.remove("arrastrando");
+                if (seMovioArrastre) {
+                    ignorarClickHasta = Date.now() + 140;
+                }
+            };
+
+            window.addEventListener("pointerup", finalizarArrastre);
+            window.addEventListener("pointercancel", finalizarArrastre);
+        }
     }
 
     // 3. Buscador en tiempo real + Filtros por categoría
@@ -280,6 +446,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const caption = slide.querySelector(".carrusel-caption p");
         if (media && img) {
             media.addEventListener("click", () => {
+                if (Date.now() < ignorarClickHasta) return;
                 abrirLightbox(img.src, img.alt, caption ? caption.textContent : img.alt);
             });
         }
@@ -355,9 +522,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const HTML_CARRITO_VACIO = `
         <div class="carrito-vacio-wrap">
             <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-                <line x1="3" y1="6" x2="21" y2="6"></line>
-                <path d="M16 10a4 4 0 0 1-8 0"></path>
+                <circle cx="9" cy="21" r="1"></circle>
+                <circle cx="20" cy="21" r="1"></circle>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
             </svg>
             <p class="carrito-vacio">Aún no has agregado piezas a tu carrito.</p>
         </div>
