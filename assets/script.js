@@ -108,100 +108,168 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // 2. Carrusel de fotografías con deslizamiento continuo, fluido y automático
+    // 2. Carrusel editorial con escenario central, miniaturas de todas las fotos y deslizamiento automático
     const pista = document.getElementById("carruselPista");
     const ventanaCarrusel = document.getElementById("carruselVentana");
     const slidesOriginales = pista ? Array.from(pista.querySelectorAll(".carrusel-slide")) : [];
     const btnPrev = document.getElementById("btnSlidePrev");
     const btnNext = document.getElementById("btnSlideNext");
-    const indicadoresContenedor = document.getElementById("carruselIndicadores");
     const contadorCarrusel = document.getElementById("carruselContador");
+    const barraProgreso = document.getElementById("carruselProgreso");
+    const spotlightEtiqueta = document.getElementById("carruselEtiqueta");
+    const spotlightDesc = document.getElementById("carruselDescripcion");
+    const btnCarruselZoom = document.getElementById("btnCarruselZoom");
     const btnCarruselAuto = document.getElementById("btnCarruselAuto");
+    const miniaturasContenedor = document.getElementById("carruselMiniaturas");
     const carruselContenedor = document.getElementById("carruselFotografias");
-    const VELOCIDAD_PX_SEG = 52;
+    const AUTOPLAY_MS = 3800;
     const prefiereMovimientoReducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    let offset = 0;
-    let anchoCiclo = 0;
-    let posicionesSlides = [];
-    let indiceActual = 0;
+    let pausarCarrusel = () => {};
+    let reanudarCarrusel = () => {};
+    let domIndex = 0;
+    let indiceReal = 0;
+    let carruselTimer = null;
     let pausadoManual = prefiereMovimientoReducido;
     let pausadoHover = false;
     let arrastrando = false;
     let seMovioArrastre = false;
     let ignorarClickHasta = 0;
-    let animacionSalto = null;
-    let ultimoTiempo = null;
+    let translateActual = 0;
 
-    if (pista && slidesOriginales.length > 0 && indicadoresContenedor) {
-        // Duplica las diapositivas para lograr un bucle horizontal continuo sin cortes
-        const clones = slidesOriginales.map((slide) => {
+    if (pista && ventanaCarrusel && slidesOriginales.length > 0) {
+        const total = slidesOriginales.length;
+
+        const crearClones = () => slidesOriginales.map((slide) => {
             const clon = slide.cloneNode(true);
             clon.setAttribute("aria-hidden", "true");
             return clon;
         });
-        clones.forEach((clon) => pista.appendChild(clon));
-        const primerClon = clones[0];
 
-        slidesOriginales.forEach((_, i) => {
-            const dot = document.createElement("button");
-            dot.type = "button";
-            dot.className = "carrusel-dot" + (i === 0 ? " activo" : "");
-            dot.setAttribute("aria-label", `Ir a fotografía ${i + 1}`);
-            dot.addEventListener("click", () => deslizarHaciaIndice(i, 0));
-            indicadoresContenedor.appendChild(dot);
-        });
+        const clonesAntes = crearClones();
+        const clonesDespues = crearClones();
+        clonesAntes.reverse().forEach((clon) => pista.insertBefore(clon, pista.firstChild));
+        clonesDespues.forEach((clon) => pista.appendChild(clon));
 
-        const dots = Array.from(indicadoresContenedor.querySelectorAll(".carrusel-dot"));
+        const todosLosSlides = Array.from(pista.querySelectorAll(".carrusel-slide"));
+        domIndex = total;
 
-        function medirPista() {
-            const inicio = slidesOriginales[0].offsetLeft;
-            anchoCiclo = primerClon.offsetLeft - inicio;
-            posicionesSlides = slidesOriginales.map((slide) => slide.offsetLeft - inicio);
-            offset = normalizarOffset(offset);
-            renderizarPista();
-        }
-
-        function normalizarOffset(valor) {
-            if (anchoCiclo <= 0) return 0;
-            return ((valor % anchoCiclo) + anchoCiclo) % anchoCiclo;
-        }
-
-        function actualizarIndicadores() {
-            if (posicionesSlides.length === 0 || anchoCiclo <= 0) return;
-            let nuevoIndice = 0;
-            let mejorDistancia = Infinity;
-
-            for (let i = 0; i < posicionesSlides.length; i++) {
-                const pos = posicionesSlides[i];
-                const dist = Math.min(
-                    Math.abs(offset - pos),
-                    Math.abs(offset - (pos + anchoCiclo)),
-                    Math.abs(offset + anchoCiclo - pos)
-                );
-                if (dist < mejorDistancia) {
-                    mejorDistancia = dist;
-                    nuevoIndice = i;
-                }
-            }
-
-            if (nuevoIndice !== indiceActual) {
-                indiceActual = nuevoIndice;
-                dots.forEach((dot, idx) => {
-                    dot.classList.toggle("activo", idx === indiceActual);
+        // Genera la tira de miniaturas con las 7 fotografías
+        let thumbs = [];
+        if (miniaturasContenedor) {
+            slidesOriginales.forEach((slide, i) => {
+                const img = slide.querySelector("img");
+                const thumb = document.createElement("button");
+                thumb.type = "button";
+                thumb.className = "carrusel-thumb" + (i === 0 ? " activo" : "");
+                thumb.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+                thumb.setAttribute("aria-label", `Ver fotografía ${i + 1}: ${img?.alt || ""}`);
+                const thumbImg = document.createElement("img");
+                thumbImg.src = img?.getAttribute("src") || "";
+                thumbImg.alt = "";
+                thumb.appendChild(thumbImg);
+                thumb.addEventListener("click", () => {
+                    normalizarSiEsClon();
+                    irADomIndex(total + i);
                 });
+                miniaturasContenedor.appendChild(thumb);
+            });
+            thumbs = Array.from(miniaturasContenedor.querySelectorAll(".carrusel-thumb"));
+        }
+
+        function obtenerMetaSlide(slide) {
+            const img = slide.querySelector("img");
+            const badge = slide.querySelector(".carrusel-caption-meta span");
+            const desc = slide.querySelector(".carrusel-caption-meta p");
+            return {
+                src: img?.src || "",
+                alt: img?.alt || "",
+                etiqueta: badge?.textContent || "",
+                etiquetaClase: badge?.className || "etiqueta-terracota",
+                descripcion: desc?.textContent || img?.alt || ""
+            };
+        }
+
+        function actualizarSpotlightInfo() {
+            const meta = obtenerMetaSlide(slidesOriginales[indiceReal]);
+            if (spotlightEtiqueta) {
+                spotlightEtiqueta.textContent = meta.etiqueta;
+                spotlightEtiqueta.className = meta.etiquetaClase;
+            }
+            if (spotlightDesc) {
+                spotlightDesc.textContent = meta.descripcion;
             }
             if (contadorCarrusel) {
-                const actual = String(indiceActual + 1).padStart(2, "0");
-                const total = String(slidesOriginales.length).padStart(2, "0");
-                contadorCarrusel.textContent = `${actual} / ${total}`;
+                const actual = String(indiceReal + 1).padStart(2, "0");
+                const tot = String(total).padStart(2, "0");
+                contadorCarrusel.textContent = `${actual} / ${tot}`;
+            }
+            thumbs.forEach((thumb, idx) => {
+                const esActivo = idx === indiceReal;
+                thumb.classList.toggle("activo", esActivo);
+                thumb.setAttribute("aria-pressed", esActivo ? "true" : "false");
+            });
+        }
+
+        function calcularTranslatePara(idx) {
+            const slide = todosLosSlides[idx];
+            if (!slide) return 0;
+            const centroVentana = ventanaCarrusel.clientWidth / 2;
+            const centroSlide = slide.offsetLeft + slide.offsetWidth / 2;
+            return centroSlide - centroVentana;
+        }
+
+        function aplicarPosicion(idx, animar) {
+            if (!animar) {
+                pista.classList.add("sin-transicion");
+            } else {
+                pista.classList.remove("sin-transicion");
+            }
+            translateActual = calcularTranslatePara(idx);
+            pista.style.transform = `translate3d(${-translateActual}px, 0, 0)`;
+            todosLosSlides.forEach((s, i) => {
+                s.classList.toggle("centro", i === idx);
+            });
+            if (!animar) {
+                void pista.offsetWidth;
+                pista.classList.remove("sin-transicion");
             }
         }
 
-        function renderizarPista() {
-            pista.style.transform = `translate3d(-${offset}px, 0, 0)`;
-            actualizarIndicadores();
+        function reiniciarBarraProgreso(activo) {
+            if (!barraProgreso) return;
+            barraProgreso.classList.remove("animando");
+            void barraProgreso.offsetWidth;
+            if (activo) {
+                barraProgreso.classList.add("animando");
+            }
         }
+
+        function detenerAutoplay() {
+            clearTimeout(carruselTimer);
+            carruselTimer = null;
+            if (barraProgreso) {
+                barraProgreso.classList.remove("animando");
+            }
+        }
+
+        function programarAutoplay() {
+            clearTimeout(carruselTimer);
+            const modalAbierto = document.getElementById("lightboxModal")?.classList.contains("abierto");
+            if (pausadoManual || pausadoHover || arrastrando || document.hidden || modalAbierto) {
+                if (barraProgreso) {
+                    barraProgreso.classList.remove("animando");
+                }
+                return;
+            }
+            reiniciarBarraProgreso(true);
+            carruselTimer = setTimeout(() => {
+                irADomIndex(domIndex + 1);
+            }, AUTOPLAY_MS);
+        }
+
+        pausarCarrusel = detenerAutoplay;
+        reanudarCarrusel = programarAutoplay;
 
         function actualizarBotonAuto() {
             if (!btnCarruselAuto) return;
@@ -216,134 +284,164 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
 
-        function deslizarHaciaIndice(objetivoIndice, direccion = 0) {
-            if (posicionesSlides.length === 0 || anchoCiclo <= 0) return;
-            const total = slidesOriginales.length;
-            const idxNormalizado = ((objetivoIndice % total) + total) % total;
-            const objetivoOffset = posicionesSlides[idxNormalizado];
-            let delta = objetivoOffset - offset;
-
-            if (direccion > 0 && delta <= 10) {
-                delta += anchoCiclo;
-            } else if (direccion < 0 && delta >= -10) {
-                delta -= anchoCiclo;
-            } else if (direccion === 0) {
-                if (delta > anchoCiclo / 2) delta -= anchoCiclo;
-                if (delta < -anchoCiclo / 2) delta += anchoCiclo;
+        function normalizarSiEsClon() {
+            if (domIndex < total) {
+                domIndex = domIndex + total;
+                aplicarPosicion(domIndex, false);
+            } else if (domIndex >= total * 2) {
+                domIndex = domIndex - total;
+                aplicarPosicion(domIndex, false);
             }
-
-            animacionSalto = {
-                inicio: offset,
-                delta,
-                t0: performance.now(),
-                duracion: 500
-            };
         }
 
-        function animarCarrusel(ahora) {
-            if (ultimoTiempo === null) {
-                ultimoTiempo = ahora;
+        function irADomIndex(nuevoDomIndex) {
+            const delta = nuevoDomIndex - domIndex;
+            if (nuevoDomIndex < 1 || nuevoDomIndex > total * 3 - 2) {
+                normalizarSiEsClon();
+                nuevoDomIndex = domIndex + delta;
             }
-            const dt = Math.min((ahora - ultimoTiempo) / 1000, 0.05);
-            ultimoTiempo = ahora;
-
-            if (animacionSalto) {
-                const progreso = Math.min((ahora - animacionSalto.t0) / animacionSalto.duracion, 1);
-                const ease = 1 - Math.pow(1 - progreso, 3);
-                offset = normalizarOffset(animacionSalto.inicio + animacionSalto.delta * ease);
-                renderizarPista();
-                if (progreso >= 1) {
-                    animacionSalto = null;
-                }
-            } else {
-                const modalAbierto = document.getElementById("lightboxModal")?.classList.contains("abierto");
-                if (!pausadoManual && !pausadoHover && !arrastrando && !document.hidden && !modalAbierto && anchoCiclo > 0) {
-                    offset = normalizarOffset(offset + VELOCIDAD_PX_SEG * dt);
-                    renderizarPista();
-                }
-            }
-
-            requestAnimationFrame(animarCarrusel);
+            domIndex = Math.max(0, Math.min(total * 3 - 1, nuevoDomIndex));
+            indiceReal = ((domIndex % total) + total) % total;
+            aplicarPosicion(domIndex, true);
+            actualizarSpotlightInfo();
+            programarAutoplay();
         }
 
-        medirPista();
+        pista.addEventListener("transitionend", (e) => {
+            if (e.target === pista && e.propertyName === "transform") {
+                normalizarSiEsClon();
+            }
+        });
+
+        // Clic en tarjeta: si es la central abre lightbox; si es lateral, desliza hacia el centro
+        todosLosSlides.forEach((slide, idx) => {
+            slide.addEventListener("click", () => {
+                if (Date.now() < ignorarClickHasta) return;
+                if (idx === domIndex) {
+                    const meta = obtenerMetaSlide(slide);
+                    abrirLightbox(meta.src, meta.alt, `${meta.etiqueta} — ${meta.descripcion}`);
+                } else {
+                    irADomIndex(idx);
+                }
+            });
+        });
+
+        if (btnCarruselZoom) {
+            btnCarruselZoom.addEventListener("click", () => {
+                const meta = obtenerMetaSlide(slidesOriginales[indiceReal]);
+                abrirLightbox(meta.src, meta.alt, `${meta.etiqueta} — ${meta.descripcion}`);
+            });
+        }
+
+        aplicarPosicion(domIndex, false);
+        actualizarSpotlightInfo();
         actualizarBotonAuto();
-        window.addEventListener("resize", medirPista);
-        window.addEventListener("load", medirPista);
-        requestAnimationFrame(animarCarrusel);
+        programarAutoplay();
+
+        window.addEventListener("resize", () => aplicarPosicion(domIndex, false));
+        window.addEventListener("load", () => aplicarPosicion(domIndex, false));
 
         if (btnPrev) {
-            btnPrev.addEventListener("click", () => deslizarHaciaIndice(indiceActual - 1, -1));
+            btnPrev.addEventListener("click", () => irADomIndex(domIndex - 1));
         }
 
         if (btnNext) {
-            btnNext.addEventListener("click", () => deslizarHaciaIndice(indiceActual + 1, 1));
+            btnNext.addEventListener("click", () => irADomIndex(domIndex + 1));
         }
 
         if (btnCarruselAuto) {
             btnCarruselAuto.addEventListener("click", () => {
                 pausadoManual = !pausadoManual;
                 actualizarBotonAuto();
+                if (pausadoManual) {
+                    detenerAutoplay();
+                } else {
+                    programarAutoplay();
+                }
             });
         }
 
+        const seccionCarrusel = document.getElementById("galeria-fotografica");
         if (carruselContenedor) {
             carruselContenedor.addEventListener("mouseenter", () => {
                 pausadoHover = true;
+                detenerAutoplay();
             });
             carruselContenedor.addEventListener("mouseleave", () => {
                 pausadoHover = false;
+                programarAutoplay();
             });
-            carruselContenedor.addEventListener("keydown", (e) => {
+        }
+
+        const zonaTecladoCarrusel = seccionCarrusel || carruselContenedor;
+        if (zonaTecladoCarrusel) {
+            zonaTecladoCarrusel.addEventListener("keydown", (e) => {
                 if (e.key === "ArrowLeft") {
                     e.preventDefault();
-                    deslizarHaciaIndice(indiceActual - 1, -1);
+                    irADomIndex(domIndex - 1);
                 } else if (e.key === "ArrowRight") {
                     e.preventDefault();
-                    deslizarHaciaIndice(indiceActual + 1, 1);
+                    irADomIndex(domIndex + 1);
                 }
             });
         }
 
-        // Arrastre con mouse o dedo sobre la pista
-        if (ventanaCarrusel) {
-            let startX = 0;
-            let startOffset = 0;
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden) {
+                detenerAutoplay();
+            } else {
+                programarAutoplay();
+            }
+        });
 
-            ventanaCarrusel.addEventListener("pointerdown", (e) => {
-                if (e.button !== 0 && e.pointerType === "mouse") return;
-                arrastrando = true;
-                seMovioArrastre = false;
-                animacionSalto = null;
-                startX = e.clientX;
-                startOffset = offset;
-                ventanaCarrusel.classList.add("arrastrando");
-            });
+        // Arrastre con mouse o deslizamiento táctil
+        let startX = 0;
+        let lastDx = 0;
 
-            window.addEventListener("pointermove", (e) => {
-                if (!arrastrando) return;
-                const dx = e.clientX - startX;
-                if (Math.abs(dx) > 6) {
-                    seMovioArrastre = true;
+        ventanaCarrusel.addEventListener("pointerdown", (e) => {
+            if (e.button !== 0 && e.pointerType === "mouse") return;
+            arrastrando = true;
+            seMovioArrastre = false;
+            lastDx = 0;
+            startX = e.clientX;
+            detenerAutoplay();
+            pista.classList.add("sin-transicion");
+            ventanaCarrusel.classList.add("arrastrando");
+        });
+
+        window.addEventListener("pointermove", (e) => {
+            if (!arrastrando) return;
+            const dx = e.clientX - startX;
+            lastDx = dx;
+            if (Math.abs(dx) > 6) {
+                seMovioArrastre = true;
+            }
+            if (seMovioArrastre) {
+                pista.style.transform = `translate3d(${-(translateActual - dx)}px, 0, 0)`;
+            }
+        });
+
+        const finalizarArrastre = () => {
+            if (!arrastrando) return;
+            arrastrando = false;
+            ventanaCarrusel.classList.remove("arrastrando");
+            pista.classList.remove("sin-transicion");
+
+            if (seMovioArrastre) {
+                ignorarClickHasta = Date.now() + 140;
+                if (Math.abs(lastDx) > 48) {
+                    irADomIndex(lastDx < 0 ? domIndex + 1 : domIndex - 1);
+                } else {
+                    aplicarPosicion(domIndex, true);
+                    programarAutoplay();
                 }
-                if (seMovioArrastre) {
-                    offset = normalizarOffset(startOffset - dx);
-                    renderizarPista();
-                }
-            });
+            } else {
+                programarAutoplay();
+            }
+        };
 
-            const finalizarArrastre = () => {
-                if (!arrastrando) return;
-                arrastrando = false;
-                ventanaCarrusel.classList.remove("arrastrando");
-                if (seMovioArrastre) {
-                    ignorarClickHasta = Date.now() + 140;
-                }
-            };
-
-            window.addEventListener("pointerup", finalizarArrastre);
-            window.addEventListener("pointercancel", finalizarArrastre);
-        }
+        window.addEventListener("pointerup", finalizarArrastre);
+        window.addEventListener("pointercancel", finalizarArrastre);
     }
 
     // 3. Buscador en tiempo real + Filtros por categoría
@@ -418,6 +516,7 @@ document.addEventListener("DOMContentLoaded", () => {
         lightbox.classList.add("abierto");
         lightbox.setAttribute("aria-hidden", "false");
         document.body.style.overflow = "hidden";
+        pausarCarrusel();
     }
 
     function cerrarLightbox() {
@@ -425,6 +524,7 @@ document.addEventListener("DOMContentLoaded", () => {
         lightbox.classList.remove("abierto");
         lightbox.setAttribute("aria-hidden", "true");
         document.body.style.overflow = "";
+        reanudarCarrusel();
     }
 
     document.querySelectorAll(".btn-zoom").forEach((btn) => {
@@ -438,18 +538,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 abrirLightbox(img.src, img.alt, `${titulo} — ${desc}`);
             }
         });
-    });
-
-    document.querySelectorAll(".carrusel-slide").forEach((slide) => {
-        const media = slide.querySelector(".carrusel-media");
-        const img = slide.querySelector("img");
-        const caption = slide.querySelector(".carrusel-caption p");
-        if (media && img) {
-            media.addEventListener("click", () => {
-                if (Date.now() < ignorarClickHasta) return;
-                abrirLightbox(img.src, img.alt, caption ? caption.textContent : img.alt);
-            });
-        }
     });
 
     if (btnCerrarLightbox) {
