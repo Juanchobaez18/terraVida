@@ -460,10 +460,12 @@ document.addEventListener("DOMContentLoaded", () => {
         tarjetasProductos.forEach((tarjeta) => {
             const titulo = tarjeta.querySelector("h3").textContent.toLowerCase();
             const desc = tarjeta.querySelector(".desc").textContent.toLowerCase();
-            const categoria = (tarjeta.dataset.categoria || "").toLowerCase();
+            const medidas = (tarjeta.querySelector(".medidas")?.textContent || "").toLowerCase();
+            const categoriaAttr = (tarjeta.dataset.categoria || "").toLowerCase();
+            const categorias = categoriaAttr.split(",").map((c) => c.trim()).filter(Boolean);
 
-            const coincideTexto = !texto || titulo.includes(texto) || desc.includes(texto) || categoria.includes(texto);
-            const coincideCategoria = categoriaActiva === "todas" || categoria === categoriaActiva.toLowerCase();
+            const coincideTexto = !texto || titulo.includes(texto) || desc.includes(texto) || medidas.includes(texto) || categoriaAttr.includes(texto);
+            const coincideCategoria = categoriaActiva === "todas" || categorias.includes(categoriaActiva.toLowerCase());
 
             if (coincideTexto && coincideCategoria) {
                 tarjeta.style.display = "flex";
@@ -528,12 +530,36 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     document.querySelectorAll(".btn-zoom").forEach((btn) => {
-        btn.addEventListener("click", () => {
+        btn.addEventListener("click", (e) => {
+            e.stopPropagation();
             const tarjeta = btn.closest(".product");
-            if (!tarjeta) return;
-            const img = tarjeta.querySelector("img");
-            const titulo = tarjeta.querySelector("h3")?.textContent || "";
-            const desc = tarjeta.querySelector(".desc")?.textContent || "";
+            if (tarjeta) {
+                const img = tarjeta.querySelector("img");
+                const titulo = tarjeta.querySelector("h3")?.textContent || "";
+                const desc = tarjeta.querySelector(".desc")?.textContent || "";
+                if (img) {
+                    abrirLightbox(img.src, img.alt, `${titulo} — ${desc}`);
+                }
+                return;
+            }
+            const portada = btn.closest(".portada-card");
+            if (portada) {
+                const img = portada.querySelector("img");
+                const titulo = portada.querySelector(".portada-caption strong")?.textContent || "";
+                const desc = portada.querySelector(".portada-caption span")?.textContent || "";
+                if (img) {
+                    abrirLightbox(img.src, img.alt, `${titulo} — ${desc}`);
+                }
+            }
+        });
+    });
+
+    document.querySelectorAll(".portada-img-wrap").forEach((wrap) => {
+        wrap.addEventListener("click", () => {
+            const portada = wrap.closest(".portada-card");
+            const img = wrap.querySelector("img");
+            const titulo = portada?.querySelector(".portada-caption strong")?.textContent || "";
+            const desc = portada?.querySelector(".portada-caption span")?.textContent || "";
             if (img) {
                 abrirLightbox(img.src, img.alt, `${titulo} — ${desc}`);
             }
@@ -552,8 +578,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // 5. Carrito de compras y cierre por WhatsApp
-    // IMPORTANTE: Cambia este número por el WhatsApp real de Terra Vida (con código de país 57)
-    const TELEFONO_WHATSAPP = "573208310737";
+    const TELEFONO_WHATSAPP = "573144002466";
 
     let carrito = [];
     const btnAbrirCarrito = document.getElementById("btnAbrirCarrito");
@@ -630,16 +655,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
         let html = "";
         let sumaTotal = 0;
+        let tienePorConsultar = false;
 
         carrito.forEach((item, index) => {
-            const subtotal = item.precio * item.cantidad;
-            sumaTotal += subtotal;
+            if (item.precio > 0) {
+                sumaTotal += item.precio * item.cantidad;
+            } else {
+                tienePorConsultar = true;
+            }
+            const precioUnitTexto = item.precio > 0
+                ? `${formatearPesos(item.precio)} c/u`
+                : "Precio por consultar";
             html += `
                 <div class="item-carrito">
                     <img class="item-thumb" src="${item.imagen}" alt="${item.nombre}">
                     <div class="item-detalle">
                         <strong>${item.nombre}</strong>
-                        <p class="item-precio-unit">${formatearPesos(item.precio)} c/u</p>
+                        <p class="item-precio-unit">${precioUnitTexto}</p>
                     </div>
                     <div class="item-controles">
                         <button type="button" aria-label="Reducir cantidad" onclick="cambiarCantidad(${index}, -1)">-</button>
@@ -651,7 +683,13 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         itemsCarritoContenedor.innerHTML = html;
-        totalCarrito.textContent = formatearPesos(sumaTotal);
+        if (tienePorConsultar && sumaTotal > 0) {
+            totalCarrito.textContent = `${formatearPesos(sumaTotal)} (+ por consultar)`;
+        } else if (tienePorConsultar) {
+            totalCarrito.textContent = "Por consultar";
+        } else {
+            totalCarrito.textContent = formatearPesos(sumaTotal);
+        }
     }
 
     window.cambiarCantidad = function (index, delta) {
@@ -666,7 +704,7 @@ document.addEventListener("DOMContentLoaded", () => {
         boton.addEventListener("click", (e) => {
             const tarjeta = e.currentTarget.closest(".product");
             const nombre = tarjeta.dataset.nombre;
-            const precio = parseInt(tarjeta.dataset.precio, 10);
+            const precio = parseInt(tarjeta.dataset.precio, 10) || 0;
             const imagen = tarjeta.querySelector("img")?.getAttribute("src") || "";
             const labelSpan = boton.querySelector("span");
             const textoOriginal = labelSpan ? labelSpan.textContent : boton.textContent;
@@ -709,14 +747,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
         let mensaje = `Hola *Terra Vida*, me gustaría hacer el siguiente pedido artesanal:\n\n`;
         let total = 0;
+        let tienePorConsultar = false;
 
         carrito.forEach((item) => {
-            const sub = item.precio * item.cantidad;
-            total += sub;
-            mensaje += `• ${item.cantidad}x ${item.nombre} (${formatearPesos(sub)})\n`;
+            if (item.precio > 0) {
+                const sub = item.precio * item.cantidad;
+                total += sub;
+                mensaje += `• ${item.cantidad}x ${item.nombre} (${formatearPesos(sub)})\n`;
+            } else {
+                tienePorConsultar = true;
+                mensaje += `• ${item.cantidad}x ${item.nombre} (Precio por consultar)\n`;
+            }
         });
 
-        mensaje += `\n*Total estimado:* ${formatearPesos(total)}\n`;
+        const totalTexto = tienePorConsultar && total > 0
+            ? `${formatearPesos(total)} (+ piezas por consultar)`
+            : tienePorConsultar
+                ? "Por consultar"
+                : formatearPesos(total);
+
+        mensaje += `\n*Total estimado:* ${totalTexto}\n`;
         mensaje += `*Nombre:* ${cliente}\n`;
         mensaje += `*Ciudad:* ${ciudad}`;
 

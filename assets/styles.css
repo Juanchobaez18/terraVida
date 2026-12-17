@@ -647,6 +647,100 @@ button, input {
     color: #fff;
 }
 
+/* Mosaico editorial de portada (3 imágenes de ambiente) */
+.hero-portada-galeria {
+    grid-column: 1 / -1;
+    margin-top: 0.75rem;
+    padding-top: 2.3rem;
+    border-top: 1px solid var(--borde-suave);
+}
+
+.portada-galeria-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.45rem 1.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.portada-galeria-header .subtitulo-seccion {
+    margin-bottom: 0;
+}
+
+.portada-galeria-header p {
+    color: var(--texto-suave);
+    font-size: 0.92rem;
+}
+
+.portada-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.4rem;
+}
+
+.portada-card {
+    background: var(--blanco-hueso);
+    border: 1px solid var(--borde-suave);
+    border-radius: var(--radio-md);
+    overflow: hidden;
+    box-shadow: var(--sombra-suave);
+    display: flex;
+    flex-direction: column;
+    transition: transform var(--transicion), box-shadow var(--transicion), border-color var(--transicion);
+}
+
+.portada-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(184, 81, 45, 0.42);
+    box-shadow: var(--sombra-elevada);
+}
+
+.portada-img-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--crema-calida);
+    cursor: zoom-in;
+}
+
+.portada-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portada-card:hover .portada-img-wrap img {
+    transform: scale(1.05);
+}
+
+.portada-card:hover .btn-zoom {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.portada-caption {
+    padding: 0.95rem 1.1rem 1.05rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.portada-caption strong {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.32rem;
+    line-height: 1.15;
+    color: var(--tierra-profunda);
+}
+
+.portada-caption span {
+    font-size: 0.84rem;
+    color: var(--texto-suave);
+}
+
 /* ===========================
    CENEFA ARTESANAL MUISCA
 =========================== */
@@ -816,6 +910,14 @@ button, input {
     object-position: 50% 48%;
 }
 
+.img-focus-lower {
+    object-position: 50% 80%;
+}
+
+.img-focus-bottom {
+    object-position: 50% 90%;
+}
+
 .product:hover img {
     transform: scale(1.06);
 }
@@ -895,14 +997,27 @@ button, input {
 .product-info .desc {
     font-size: 0.9rem;
     color: var(--texto-suave);
-    margin-bottom: 1.15rem;
+    margin-bottom: 0.75rem;
     flex-grow: 1;
+}
+
+.product-info .medidas {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--texto-sutil);
+    background: var(--arena-cruda);
+    border: 1px solid var(--borde-suave);
+    border-radius: 8px;
+    padding: 0.38rem 0.65rem;
+    margin-bottom: 1rem;
+    line-height: 1.4;
 }
 
 .product-footer {
     display: flex;
     flex-direction: column;
     gap: 0.85rem;
+    margin-top: auto;
     padding-top: 0.85rem;
     border-top: 1px dashed var(--borde-suave);
 }
@@ -926,6 +1041,11 @@ button, input {
     color: var(--verde-oscuro);
     font-size: 1.15rem;
     font-variant-numeric: tabular-nums;
+}
+
+.product-info .precio.precio-consultar {
+    color: var(--terracota-oscuro);
+    font-size: 1rem;
 }
 
 .btn-agregar {
@@ -1877,6 +1997,20 @@ button, input {
     .hero-botones {
         justify-content: center;
     }
+
+    .portada-galeria-header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .portada-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    .portada-caption {
+        text-align: left;
+    }
 }
 
 @media (max-width: 860px) {
@@ -2003,6 +2137,11 @@ button, input {
 
     .grid-productos {
         grid-template-columns: 1fr;
+    }
+
+    .portada-grid {
+        grid-template-columns: 1fr;
+        gap: 1.1rem;
     }
 
     .carrusel-pista {

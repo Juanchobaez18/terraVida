@@ -135,6 +135,57 @@
                 </div>
             </div>
         </div>
+
+        <!-- Mosaico editorial de portada con las 3 imágenes de ambiente -->
+        <div class="hero-portada-galeria" aria-label="Colección en ambiente Terra Vida">
+            <div class="portada-galeria-header">
+                <span class="subtitulo-seccion">Ambientes Terra Vida</span>
+                <p>Piezas en arcilla pensadas para llenar de calidez y equilibrio natural cada rincón de tu hogar.</p>
+            </div>
+            <div class="portada-grid">
+                <figure class="portada-card">
+                    <div class="portada-img-wrap">
+                        <img src="assets/img/portada-01-terracota-macrame.jpg" alt="Portavelas artesanales en arcilla terracota con macramé y dados decorativos" loading="eager">
+                        <span class="tag-pieza tag-terracota">Terracota &amp; Macramé</span>
+                        <button class="btn-zoom portada-zoom" type="button" aria-label="Ampliar fotografía Terracota y Macramé">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                        </button>
+                    </div>
+                    <figcaption class="portada-caption">
+                        <strong>Calidez en Terracota</strong>
+                        <span>Portavelas con macramé y dados en arcilla natural.</span>
+                    </figcaption>
+                </figure>
+
+                <figure class="portada-card">
+                    <div class="portada-img-wrap">
+                        <img src="assets/img/portada-02-piedra-negra.jpg" alt="Portainciensos y portavelas imitación piedra negra con velas encendidas" loading="eager">
+                        <span class="tag-pieza tag-cielo">Piedra Negra</span>
+                        <button class="btn-zoom portada-zoom" type="button" aria-label="Ampliar fotografía Piedra Negra">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                        </button>
+                    </div>
+                    <figcaption class="portada-caption">
+                        <strong>Esencia Piedra Negra</strong>
+                        <span>Portainciensos y portavelas de acabado mineral.</span>
+                    </figcaption>
+                </figure>
+
+                <figure class="portada-card">
+                    <div class="portada-img-wrap">
+                        <img src="assets/img/portada-03-arcilla-blanca.jpg" alt="Portainciensos y esfera decorativa en arcilla blanca mate" loading="eager">
+                        <span class="tag-pieza tag-verde">Arcilla Blanca</span>
+                        <button class="btn-zoom portada-zoom" type="button" aria-label="Ampliar fotografía Arcilla Blanca">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                        </button>
+                    </div>
+                    <figcaption class="portada-caption">
+                        <strong>Pureza en Arcilla Blanca</strong>
+                        <span>Formas esféricas minimalistas de textura orgánica.</span>
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
     </header>
 
     <!-- Cenefa artesanal inspirada en el patrón geométrico del logo -->
@@ -158,33 +209,32 @@
         <div class="catalogo-toolbar">
             <div class="filtros-categoria" id="filtrosCategoria" role="group" aria-label="Filtrar por categoría">
                 <button type="button" class="filtro-pill activo" data-categoria="todas">Todas</button>
-                <button type="button" class="filtro-pill" data-categoria="Hecho a mano">Hecho a mano</button>
-                <button type="button" class="filtro-pill" data-categoria="Arcilla viva">Arcilla viva</button>
-                <button type="button" class="filtro-pill" data-categoria="Sogamoso">Sogamoso</button>
-                <button type="button" class="filtro-pill" data-categoria="Pieza única">Pieza única</button>
-                <button type="button" class="filtro-pill" data-categoria="Tradición">Tradición</button>
+                <button type="button" class="filtro-pill" data-categoria="Portainciensos">Portainciensos</button>
+                <button type="button" class="filtro-pill" data-categoria="Portavelas">Portavelas</button>
+                <button type="button" class="filtro-pill" data-categoria="Decoración">Decoración</button>
             </div>
-            <span id="contadorResultados" class="contador-resultados">5 piezas disponibles</span>
+            <span id="contadorResultados" class="contador-resultados">10 piezas disponibles</span>
         </div>
 
         <p id="mensajeSinResultados" class="mensaje-vacio" style="display: none;">No encontramos piezas con ese criterio. Intenta con otra búsqueda o categoría.</p>
 
         <div class="grid-productos" id="listaProductos">
-            <article class="product" data-nombre="Producto 1" data-precio="45000" data-categoria="Hecho a mano">
+            <article class="product" data-nombre="Portaincienso Decorativo en Arcilla" data-precio="50000" data-categoria="Portainciensos">
                 <div class="img-wrapper">
-                    <img class="img-focus-top" src="assets/img/WhatsApp Image 2026-11-10 at 3.57.51 PM.jpeg" alt="Escultura artesanal de arcilla" loading="lazy">
-                    <span class="tag-pieza tag-terracota">Hecho a mano</span>
-                    <button class="btn-zoom" type="button" aria-label="Ampliar fotografía de Producto 1">
+                    <img class="img-focus-center" src="assets/img/prod-01-portaincienso-arcilla.jpg" alt="Portaincienso decorativo elaborado en arcilla con diseño esférico de 7 agujeros" loading="lazy">
+                    <span class="tag-pieza tag-terracota">Portaincienso</span>
+                    <button class="btn-zoom" type="button" aria-label="Ampliar fotografía de Portaincienso Decorativo en Arcilla">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
                     </button>
                 </div>
                 <div class="product-info">
-                    <h3>Producto 1</h3>
-                    <p class="desc">Descripción del producto 1. Pieza moldeada a mano en barro natural.</p>
+                    <h3>Portaincienso Decorativo en Arcilla</h3>
+                    <p class="desc">Portaincienso decorativo elaborado en arcilla. Presenta un diseño esférico con 7 agujeros y superficie lisa.</p>
+                    <p class="medidas">Diámetro: Alto 8 cm &middot; Ancho 8 cm</p>
                     <div class="product-footer">
                         <div class="precio-wrap">
                             <span class="precio-label">Precio</span>
-                            <p class="precio">$45.000 COP</p>
+                            <p class="precio">$50.000 COP</p>
                         </div>
                         <button class="btn-agregar" type="button">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
@@ -194,17 +244,43 @@
                 </div>
             </article>
 
-            <article class="product" data-nombre="Producto 2" data-precio="60000" data-categoria="Arcilla viva">
+            <article class="product" data-nombre="Portaincienso en Arcilla con Base en Madera" data-precio="70000" data-categoria="Portainciensos">
                 <div class="img-wrapper">
-                    <img class="img-focus-upper" src="assets/img/WhatsApp Image 2026-11-10 at 3.57.52 PM.jpeg" alt="Creación artesanal en barro" loading="lazy">
-                    <span class="tag-pieza tag-verde">Arcilla viva</span>
-                    <button class="btn-zoom" type="button" aria-label="Ampliar fotografía de Producto 2">
+                    <img class="img-focus-lower" src="assets/img/prod-02-portaincienso-base-madera.jpg" alt="Portaincienso esférico elaborado en arcilla con base en madera flor morado" loading="lazy">
+                    <span class="tag-pieza tag-verde">Portaincienso</span>
+                    <button class="btn-zoom" type="button" aria-label="Ampliar fotografía de Portaincienso en Arcilla con Base en Madera">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
                     </button>
                 </div>
                 <div class="product-info">
-                    <h3>Producto 2</h3>
-                    <p class="desc">Descripción del producto 2. Acabado orgánico de alta resistencia.</p>
+                    <h3>Portaincienso en Arcilla con Base en Madera</h3>
+                    <p class="desc">Portaincienso elaborado en arcilla. Presenta un diseño esférico natural, con base en madera flor morado.</p>
+                    <p class="medidas">Medidas: Alto 9 cm &middot; Ancho 9 cm</p>
+                    <div class="product-footer">
+                        <div class="precio-wrap">
+                            <span class="precio-label">Precio</span>
+                            <p class="precio">$70.000 COP</p>
+                        </div>
+                        <button class="btn-agregar" type="button">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                            <span>Agregar al Carrito</span>
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product" data-nombre="Portaincienso Imitación Piedra" data-precio="60000" data-categoria="Portainciensos">
+                <div class="img-wrapper">
+                    <img class="img-focus-lower" src="assets/img/prod-03-portaincienso-imitacion-piedra.jpg" alt="Portaincienso redondo imitación piedra natural brillante color negro con vetas blancas" loading="lazy">
+                    <span class="tag-pieza tag-cielo">Portaincienso</span>
+                    <button class="btn-zoom" type="button" aria-label="Ampliar fotografía de Portaincienso Imitación Piedra">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                    </button>
+                </div>
+                <div class="product-info">
+                    <h3>Portaincienso Imitación Piedra</h3>
+                    <p class="desc">Portaincienso elaborado en arcilla. Presenta un diseño redondo elegante, imitación piedra natural brillante color negro con vetas blancas.</p>
+                    <p class="medidas">Alto 5 cm &middot; Ancho 9 cm &middot; Prof. 2,5 cm &middot; Base madera 8,5 &times; 1 cm</p>
                     <div class="product-footer">
                         <div class="precio-wrap">
                             <span class="precio-label">Precio</span>
@@ -218,69 +294,172 @@
                 </div>
             </article>
 
-            <article class="product" data-nombre="Producto 3" data-precio="55000" data-categoria="Sogamoso">
+            <article class="product" data-nombre="Portaincienso y Portavelas Decorativo en Relieve" data-precio="50000" data-categoria="Portainciensos, Portavelas">
                 <div class="img-wrapper">
-                    <img class="img-focus-portrait" src="assets/img/WhatsApp Image 2026-11-10 at 3.56.31 PM.jpeg" alt="Pieza tallada por artesana" loading="lazy">
-                    <span class="tag-pieza tag-cielo">Sogamoso</span>
-                    <button class="btn-zoom" type="button" aria-label="Ampliar fotografía de Producto 3">
+                    <img class="img-focus-center" src="assets/img/prod-04-portaincienso-portavelas-relieve.jpg" alt="Portaincienso y portavelas decorativo esférico en relieve color negro y blanco" loading="lazy">
+                    <span class="tag-pieza tag-terracota">Incienso &amp; Vela</span>
+                    <button class="btn-zoom" type="button" aria-label="Ampliar fotografía de Portaincienso y Portavelas Decorativo en Relieve">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
                     </button>
                 </div>
                 <div class="product-info">
-                    <h3>Producto 3</h3>
-                    <p class="desc">Descripción del producto 3. Diseño inspirado en la naturaleza boyacense.</p>
-                    <div class="product-footer">
-                        <div class="precio-wrap">
-                            <span class="precio-label">Precio</span>
-                            <p class="precio">$55.000 COP</p>
-                        </div>
-                        <button class="btn-agregar" type="button">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-                            <span>Agregar al Carrito</span>
-                        </button>
-                    </div>
-                </div>
-            </article>
-
-            <article class="product" data-nombre="Producto 4" data-precio="75000" data-categoria="Pieza única">
-                <div class="img-wrapper">
-                    <img class="img-focus-portrait" src="assets/img/WhatsApp Image 2026-11-10 at 3.56.30 PM.jpeg" alt="Pieza de barro presentada en taller" loading="lazy">
-                    <span class="tag-pieza tag-terracota">Pieza única</span>
-                    <button class="btn-zoom" type="button" aria-label="Ampliar fotografía de Producto 4">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-                    </button>
-                </div>
-                <div class="product-info">
-                    <h3>Producto 4</h3>
-                    <p class="desc">Descripción del producto 4. Ideal para dar calidez a tus espacios.</p>
-                    <div class="product-footer">
-                        <div class="precio-wrap">
-                            <span class="precio-label">Precio</span>
-                            <p class="precio">$75.000 COP</p>
-                        </div>
-                        <button class="btn-agregar" type="button">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-                            <span>Agregar al Carrito</span>
-                        </button>
-                    </div>
-                </div>
-            </article>
-
-            <article class="product" data-nombre="Producto 5" data-precio="50000" data-categoria="Tradición">
-                <div class="img-wrapper">
-                    <img class="img-focus-center" src="assets/img/WhatsApp Image 2026-10-23 at 1.51.17 PM.jpeg" alt="Producto único de alfarería" loading="lazy">
-                    <span class="tag-pieza tag-verde">Tradición</span>
-                    <button class="btn-zoom" type="button" aria-label="Ampliar fotografía de Producto 5">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-                    </button>
-                </div>
-                <div class="product-info">
-                    <h3>Producto 5</h3>
-                    <p class="desc">Descripción del producto 5. Tradición alfarera de Sogamoso.</p>
+                    <h3>Portaincienso y Portavelas Decorativo en Relieve</h3>
+                    <p class="desc">Portaincienso y portavelas decorativo elaborado en arcilla. Presenta un diseño esférico imitación piedra en relieve, color negro y blanco.</p>
+                    <p class="medidas">Alto 8,5 cm &middot; Ancho 9 cm &middot; Profundidad 1 cm</p>
                     <div class="product-footer">
                         <div class="precio-wrap">
                             <span class="precio-label">Precio</span>
                             <p class="precio">$50.000 COP</p>
+                        </div>
+                        <button class="btn-agregar" type="button">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                            <span>Agregar al Carrito</span>
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product" data-nombre="Portaincienso y Portavelas Decorativo" data-precio="50000" data-categoria="Portainciensos, Portavelas">
+                <div class="img-wrapper">
+                    <img class="img-focus-center" src="assets/img/prod-05-portaincienso-portavelas-mate.jpg" alt="Portaincienso y portavelas decorativo esférico imitación piedra mate color negro" loading="lazy">
+                    <span class="tag-pieza tag-verde">Incienso &amp; Vela</span>
+                    <button class="btn-zoom" type="button" aria-label="Ampliar fotografía de Portaincienso y Portavelas Decorativo">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                    </button>
+                </div>
+                <div class="product-info">
+                    <h3>Portaincienso y Portavelas Decorativo</h3>
+                    <p class="desc">Portaincienso y portavelas decorativo elaborado en arcilla. Presenta un diseño esférico imitación piedra mate color negro con desgaste de líneas blancas.</p>
+                    <p class="medidas">Alto 8,5 cm &middot; Ancho 9 cm &middot; Profundidad 1 cm</p>
+                    <div class="product-footer">
+                        <div class="precio-wrap">
+                            <span class="precio-label">Precio</span>
+                            <p class="precio">$50.000 COP</p>
+                        </div>
+                        <button class="btn-agregar" type="button">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                            <span>Agregar al Carrito</span>
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product" data-nombre="Portavelas Imitación Piedra" data-precio="40000" data-categoria="Portavelas">
+                <div class="img-wrapper">
+                    <img class="img-focus-lower" src="assets/img/prod-06-portavelas-imitacion-piedra.jpg" alt="Portavelas de forma orgánica acabado texturizado color negro mate con vetas blancas" loading="lazy">
+                    <span class="tag-pieza tag-cielo">Portavelas</span>
+                    <button class="btn-zoom" type="button" aria-label="Ampliar fotografía de Portavelas Imitación Piedra">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                    </button>
+                </div>
+                <div class="product-info">
+                    <h3>Portavelas Imitación Piedra</h3>
+                    <p class="desc">Portavelas fabricado en arcilla. Presenta un diseño de forma orgánica, con acabado texturizado inspirado en la piedra color negro mate con vetas blancas.</p>
+                    <p class="medidas">Alto 3,5 cm &middot; Ancho 9 cm &middot; Profundidad 2 cm</p>
+                    <div class="product-footer">
+                        <div class="precio-wrap">
+                            <span class="precio-label">Precio</span>
+                            <p class="precio">$40.000 COP</p>
+                        </div>
+                        <button class="btn-agregar" type="button">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                            <span>Agregar al Carrito</span>
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product" data-nombre="Portavelas Asimétrico Rústico" data-precio="40000" data-categoria="Portavelas">
+                <div class="img-wrapper">
+                    <img class="img-focus-lower" src="assets/img/prod-07-portavelas-asimetrico-rustico.jpg" alt="Portavelas redondo asimétrico en arcilla color gris mate con acabado rústico" loading="lazy">
+                    <span class="tag-pieza tag-terracota">Portavelas</span>
+                    <button class="btn-zoom" type="button" aria-label="Ampliar fotografía de Portavelas Asimétrico Rústico">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                    </button>
+                </div>
+                <div class="product-info">
+                    <h3>Portavelas Asimétrico Rústico</h3>
+                    <p class="desc">Portavelas asimétrico en arcilla. Presenta un diseño redondo asimétrico con acabado irregular con desgaste, color gris mate.</p>
+                    <p class="medidas">Diámetro: Alto 5 cm &middot; Ancho 9 cm &middot; Profundidad 2,7 cm</p>
+                    <div class="product-footer">
+                        <div class="precio-wrap">
+                            <span class="precio-label">Precio</span>
+                            <p class="precio">$40.000 COP</p>
+                        </div>
+                        <button class="btn-agregar" type="button">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                            <span>Agregar al Carrito</span>
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product" data-nombre="Portavelas Decorativo Artesanal" data-precio="60000" data-categoria="Portavelas">
+                <div class="img-wrapper">
+                    <img class="img-focus-center" src="assets/img/prod-08-portavelas-artesanal-macrame.jpg" alt="Portavelas decorativos esféricos en arcilla color terracota natural liso con detalle en macramé" loading="lazy">
+                    <span class="tag-pieza tag-verde">Portavelas</span>
+                    <button class="btn-zoom" type="button" aria-label="Ampliar fotografía de Portavelas Decorativo Artesanal">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                    </button>
+                </div>
+                <div class="product-info">
+                    <h3>Portavelas Decorativo Artesanal</h3>
+                    <p class="desc">Portavelas decorativo fabricado en arcilla. Presenta un diseño esférico, con inspiración artesanal en contraste con macramé, color terracota natural liso.</p>
+                    <p class="medidas">Diámetro: Alto 7 cm &middot; Ancho 8 cm &middot; Profundidad 2,5 cm</p>
+                    <div class="product-footer">
+                        <div class="precio-wrap">
+                            <span class="precio-label">Precio</span>
+                            <p class="precio">$60.000 COP</p>
+                        </div>
+                        <button class="btn-agregar" type="button">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                            <span>Agregar al Carrito</span>
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product" data-nombre="Dados Decorativos" data-precio="50000" data-categoria="Decoración">
+                <div class="img-wrapper">
+                    <img class="img-focus-bottom" src="assets/img/prod-09-dados-decorativos.jpg" alt="Dados decorativos elaborados en arcilla con diseño cuadrado y vetas naturales" loading="lazy">
+                    <span class="tag-pieza tag-cielo">Decoración</span>
+                    <button class="btn-zoom" type="button" aria-label="Ampliar fotografía de Dados Decorativos">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                    </button>
+                </div>
+                <div class="product-info">
+                    <h3>Dados Decorativos</h3>
+                    <p class="desc">Dados elaborados en arcilla. Diseño cuadrado, acabado liso con vetas naturales e inspiración artesanal.</p>
+                    <p class="medidas">Diámetro: Alto 3 cm &middot; Ancho 4 cm</p>
+                    <div class="product-footer">
+                        <div class="precio-wrap">
+                            <span class="precio-label">Precio</span>
+                            <p class="precio">$50.000 COP</p>
+                        </div>
+                        <button class="btn-agregar" type="button">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                            <span>Agregar al Carrito</span>
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product" data-nombre="Bola Esférica Decorativa" data-precio="0" data-categoria="Decoración">
+                <div class="img-wrapper">
+                    <img class="img-focus-center" src="assets/img/prod-10-bola-esferica-decorativa.jpg" alt="Bola esférica decorativa elaborada en arcilla con superficie lisa y acabado mate" loading="lazy">
+                    <span class="tag-pieza tag-terracota">Decoración</span>
+                    <button class="btn-zoom" type="button" aria-label="Ampliar fotografía de Bola Esférica Decorativa">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                    </button>
+                </div>
+                <div class="product-info">
+                    <h3>Bola Esférica Decorativa</h3>
+                    <p class="desc">Bola decorativa elaborada en arcilla. Presenta un diseño esférico, superficie lisa y acabado mate.</p>
+                    <p class="medidas">Diámetro: Alto 7 cm &middot; Ancho 7 cm</p>
+                    <div class="product-footer">
+                        <div class="precio-wrap">
+                            <span class="precio-label">Precio</span>
+                            <p class="precio precio-consultar">Por consultar</p>
                         </div>
                         <button class="btn-agregar" type="button">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
@@ -494,13 +673,13 @@
                 <a href="#sobre-nosotros">Quiénes Somos</a>
                 <a href="#galeria-fotografica">Galería</a>
             </nav>
-            <a href="https://instagram.com" target="_blank" rel="noopener" class="btn-instagram">
+            <a href="https://www.instagram.com/terravidasgx/" target="_blank" rel="noopener" class="btn-instagram">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
                     <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
                     <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
                 </svg>
-                <span>Síguenos en Instagram</span>
+                <span>Síguenos en @terravidasgx</span>
             </a>
         </div>
     </footer>
